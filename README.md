@@ -13,3 +13,5 @@ This repo contains my coursework for the Python and AI course given by Lexicon.
 4. Data analysis and visualisation
    - Labs
    - Project
+5. Machine learning
+   - Labs
