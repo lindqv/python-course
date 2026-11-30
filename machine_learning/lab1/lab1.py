@@ -23,6 +23,7 @@ plt.ylabel("Price (kr)")
 plt.title("Larger apartments usually cost more")
 plt.savefig("scatter_plot.png")
 
+# First model
 X = df[["area_m2"]]
 y = df["price_kr"]
 model = LinearRegression()
@@ -50,8 +51,19 @@ print("Difference between first and second", prediction_difference_1 / square_me
 print("Difference between third and second", prediction_difference_2 / square_meter_difference_2)
 print("Model coefficient is", model.coef_)
 
+# Second model
+X = df[["area_m2", "distance_center_km"]]
+y = df["price_kr"]
+model = LinearRegression()
+model.fit(X, y)
 
+square_meters = [70, 70]
+distance_from_center_km = [1, 8]
+prediction_data = pd.DataFrame(data={"area_m2": square_meters, "distance_center_km": distance_from_center_km})
+predictions = model.predict(prediction_data)
 
+print("Predictions", predictions)
+print("Prediction difference", predictions[0] - predictions[1])
 
 # Written exercises
 # Exercise 5
