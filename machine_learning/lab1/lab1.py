@@ -31,6 +31,10 @@ model.fit(X, y)
 print("Model coefficient", model.coef_)
 print("Model intercept", model.intercept_)
 
+prediction_data = pd.DataFrame([70], columns=["area_m2"])
+prediction = model.predict(prediction_data)
+print("Price prediction for 70 square meters", prediction)
+
 # Written exercises
 # Exercise 5
 # If we want to predict price_kr, the column that is the label (y) is price_kr.
