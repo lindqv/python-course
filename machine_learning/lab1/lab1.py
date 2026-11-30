@@ -35,6 +35,10 @@ prediction_data = pd.DataFrame([70], columns=["area_m2"])
 prediction = model.predict(prediction_data)
 print("Price prediction for 70 square meters", prediction)
 
+prediction_data = pd.DataFrame([30, 70, 120], columns=["area_m2"])
+predictions = model.predict(prediction_data)
+print("Price prediction for three square meter values", predictions)
+
 # Written exercises
 # Exercise 5
 # If we want to predict price_kr, the column that is the label (y) is price_kr.
