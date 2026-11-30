@@ -231,8 +231,8 @@ cache*.json
 # png images for data analysis and visualisation
 /data_analysis_visualisation/project/images
 
-# data files for machine learning labs
-/machine_learning/lab*/*.csv
+# data files for machine learning and deep learning labs
+/machine_learning_deep_learning/lab*/*.csv
 
-# png images for machine learning labs
-/machine_learning/lab*/*.png
+# png images for machine learning and deep learning labs
+/machine_learning_deep_learning/lab*/*.png
