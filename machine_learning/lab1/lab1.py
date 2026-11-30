@@ -16,6 +16,12 @@ print(df.describe())
 sorted_average_price = df.groupby("district", sort=False).mean().sort_values(by="price_kr", ascending=False)
 print(sorted_average_price)
 
+plt.scatter(x=df["area_m2"], y=df["price_kr"], alpha=0.5)
+plt.xlabel("Area (square meters)")
+plt.ylabel("Price (kr)")
+plt.title("Larger apartments usually cost more")
+plt.savefig("scatter_plot.png")
+
 # Written exercises
 # Exercise 5
 # If we want to predict price_kr, the column that is the label (y) is price_kr.
