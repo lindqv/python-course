@@ -2,6 +2,7 @@ from pathlib import Path
 import pandas as pd
 import matplotlib.pyplot as plt
 import sklearn
+from sklearn.linear_model import LinearRegression
 
 DATA = Path(__file__).parent # the folder this .py file is in
 df = pd.read_csv(DATA / "apartments.csv")
@@ -21,6 +22,14 @@ plt.xlabel("Area (square meters)")
 plt.ylabel("Price (kr)")
 plt.title("Larger apartments usually cost more")
 plt.savefig("scatter_plot.png")
+
+X = df[["area_m2"]]
+y = df["price_kr"]
+model = LinearRegression()
+model.fit(X, y)
+
+print("Model coefficient", model.coef_)
+print("Model intercept", model.intercept_)
 
 # Written exercises
 # Exercise 5
