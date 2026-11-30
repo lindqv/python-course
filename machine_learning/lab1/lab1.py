@@ -11,5 +11,7 @@ print(pd.__version__)
 
 print(df.head())
 print(df.shape)
-
 print(df.describe())
+
+sorted_average_price = df.groupby("district", sort=False).mean().sort_values(by="price_kr", ascending=False)
+print(sorted_average_price)
