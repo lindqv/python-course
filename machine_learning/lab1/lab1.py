@@ -11,3 +11,5 @@ print(pd.__version__)
 
 print(df.head())
 print(df.shape)
+
+print(df.describe())
