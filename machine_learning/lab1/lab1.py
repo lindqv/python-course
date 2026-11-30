@@ -35,9 +35,23 @@ prediction_data = pd.DataFrame([70], columns=["area_m2"])
 prediction = model.predict(prediction_data)
 print("Price prediction for 70 square meters", prediction)
 
-prediction_data = pd.DataFrame([30, 70, 120], columns=["area_m2"])
+square_meters = [30, 70, 120]
+prediction_data = pd.DataFrame(square_meters, columns=["area_m2"])
 predictions = model.predict(prediction_data)
 print("Price prediction for three square meter values", predictions)
+
+square_meter_difference_1 = square_meters[1] - square_meters[0]
+square_meter_difference_2 = square_meters[2] - square_meters[1]
+prediction_difference_1 = predictions[1] - predictions[0]
+prediction_difference_2 = predictions[2] - predictions[1]
+
+print("Does the difference between the predictions match the coefficient?")
+print("Difference between first and second", prediction_difference_1 / square_meter_difference_1)
+print("Difference between third and second", prediction_difference_2 / square_meter_difference_2)
+print("Model coefficient is", model.coef_)
+
+
+
 
 # Written exercises
 # Exercise 5
