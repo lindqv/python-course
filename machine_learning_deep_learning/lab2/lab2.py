@@ -1,7 +1,7 @@
 from pathlib import Path
 import pandas as pd
 from sklearn.model_selection import train_test_split
-from sklearn.linear_model import LinearRegression
+from sklearn.linear_model import LinearRegression, LogisticRegression
 
 DATA = Path(__file__).parent
 apartments = pd.read_csv(DATA / "apartments.csv")
@@ -45,3 +45,11 @@ print(f"Predicted price: {round(prediction.item()):,} kr")
 print(churn.value_counts())
 print("Left (churned)", (churn["churned"] == 1).sum())
 print("Stayed", (churn["churned"] == 0).sum())
+
+y = churn["churned"]
+X = churn.drop(columns="churned")
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
+
+model = LogisticRegression(max_iter=1000)
+model.fit(X_train, y_train)
+print("Accuracy on the test data", model.score(X_test, y_test))
