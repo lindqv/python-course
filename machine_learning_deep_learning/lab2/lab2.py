@@ -7,6 +7,7 @@ DATA = Path(__file__).parent
 apartments = pd.read_csv(DATA / "apartments.csv")
 churn = pd.read_csv(DATA / "churn.csv")
 
+# Part 1: Apartments
 y = apartments["price_kr"]
 X = apartments.drop(columns="price_kr")
 X = pd.get_dummies(data=X, columns=["district"], dtype=int)
@@ -39,3 +40,8 @@ print(prediction_data)
 
 prediction = model.predict(prediction_data)
 print(f"Predicted price: {round(prediction.item()):,} kr")
+
+# Part 2: Webshop
+print(churn.value_counts())
+print("Left (churned)", (churn["churned"] == 1).sum())
+print("Stayed", (churn["churned"] == 0).sum())
