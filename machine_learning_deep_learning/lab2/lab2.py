@@ -3,6 +3,9 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LinearRegression, LogisticRegression
 from sklearn.tree import DecisionTreeClassifier, export_text
+from sklearn.preprocessing import StandardScaler
+from sklearn.cluster import KMeans
+from sklearn.pipeline import Pipeline
 
 DATA = Path(__file__).parent
 apartments = pd.read_csv(DATA / "apartments.csv")
@@ -63,3 +66,20 @@ decision_tree.fit(X_train, y_train)
 print("Accuracy on the test data for decision tree", decision_tree.score(X_test, y_test))
 
 print(export_text(decision_tree, feature_names=list(X.columns)))
+
+#scaler = StandardScaler()
+#scaler.fit(X_train, y_train)
+#X_train_scaled = scaler.transform(X_train)
+#y_train_scaled = scaler.transform(y_train)
+
+grouper = Pipeline(steps=[
+    ("scaler", StandardScaler()), 
+    ("kmeans", KMeans(n_clusters=3, n_init=10, random_state=42))
+    ])
+
+columns_to_use = ["orders_last_year", "avg_order_value"]
+grouper.fit(X_train[columns_to_use], y_train)
+
+X["group"] = grouper.predict(X[columns_to_use])
+print(X.groupby("group").mean())
+print(X["group"].value_counts())
