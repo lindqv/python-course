@@ -74,7 +74,7 @@ grouper = Pipeline(steps=[
     ])
 
 columns_to_use = ["orders_last_year", "avg_order_value"]
-grouper.fit(X_train[columns_to_use], y_train)
+grouper.fit(X[columns_to_use], y)
 
 X["group"] = grouper.predict(X[columns_to_use])
 print(X.groupby("group").mean())
