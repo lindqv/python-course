@@ -2,7 +2,7 @@ from pathlib import Path
 import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LinearRegression, LogisticRegression
-from sklearn.tree import DecisionTreeClassifier
+from sklearn.tree import DecisionTreeClassifier, export_text
 
 DATA = Path(__file__).parent
 apartments = pd.read_csv(DATA / "apartments.csv")
@@ -61,3 +61,5 @@ print(logistic_regression.predict_proba(X_test.head()))
 decision_tree = DecisionTreeClassifier(max_depth=3, random_state=42)
 decision_tree.fit(X_train, y_train)
 print("Accuracy on the test data for decision tree", decision_tree.score(X_test, y_test))
+
+print(export_text(decision_tree, feature_names=list(X.columns)))
