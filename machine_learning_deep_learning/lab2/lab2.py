@@ -18,5 +18,6 @@ print("Test shape", X_test.shape, y_test.shape)
 
 model = LinearRegression()
 model.fit(X_train, y_train)
-
 print("R² score on the test data", model.score(X_test, y_test))
+
+print(pd.Series(model.coef_, index=X.columns))
