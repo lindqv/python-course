@@ -2,6 +2,7 @@ from pathlib import Path
 import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LinearRegression, LogisticRegression
+from sklearn.tree import DecisionTreeClassifier
 
 DATA = Path(__file__).parent
 apartments = pd.read_csv(DATA / "apartments.csv")
@@ -17,11 +18,11 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_
 print("Train shape", X_train.shape, y_train.shape)
 print("Test shape", X_test.shape, y_test.shape)
 
-model = LinearRegression()
-model.fit(X_train, y_train)
-print("R² score on the test data", model.score(X_test, y_test))
+linear_regression = LinearRegression()
+linear_regression.fit(X_train, y_train)
+print("R² score on the test data", linear_regression.score(X_test, y_test))
 
-print(pd.Series(model.coef_, index=X.columns))
+print(pd.Series(linear_regression.coef_, index=X.columns))
 
 prediction_data = pd.DataFrame(data=[{
     "area_m2": 65, 
@@ -38,7 +39,7 @@ prediction_data = pd.get_dummies(prediction_data, columns=["district"], dtype=in
 prediction_data = prediction_data.reindex(columns=X.columns, fill_value=0)
 print(prediction_data)
 
-prediction = model.predict(prediction_data)
+prediction = linear_regression.predict(prediction_data)
 print(f"Predicted price: {round(prediction.item()):,} kr")
 
 # Part 2: Webshop
@@ -50,9 +51,13 @@ y = churn["churned"]
 X = churn.drop(columns="churned")
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
 
-model = LogisticRegression(max_iter=1000)
-model.fit(X_train, y_train)
-print("Accuracy on the test data", model.score(X_test, y_test))
+logistic_regression = LogisticRegression(max_iter=1000)
+logistic_regression.fit(X_train, y_train)
+print("Accuracy on the test data for logistic regression", logistic_regression.score(X_test, y_test))
 
 print("Probability of not churning (staying) on left, Probability of churning (leaving) on right")
-print(model.predict_proba(X_test.head()))
+print(logistic_regression.predict_proba(X_test.head()))
+
+decision_tree = DecisionTreeClassifier(max_depth=3, random_state=42)
+decision_tree.fit(X_train, y_train)
+print("Accuracy on the test data for decision tree", decision_tree.score(X_test, y_test))
