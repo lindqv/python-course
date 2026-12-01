@@ -53,3 +53,6 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_
 model = LogisticRegression(max_iter=1000)
 model.fit(X_train, y_train)
 print("Accuracy on the test data", model.score(X_test, y_test))
+
+print("Probability of not churning (staying) on left, Probability of churning (leaving) on right")
+print(model.predict_proba(X_test.head()))
