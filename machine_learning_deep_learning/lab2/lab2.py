@@ -38,4 +38,4 @@ prediction_data = prediction_data.reindex(columns=X.columns, fill_value=0)
 print(prediction_data)
 
 prediction = model.predict(prediction_data)
-print("Predicted price", round(prediction.item()))
+print(f"Predicted price: {round(prediction.item()):,} kr")
