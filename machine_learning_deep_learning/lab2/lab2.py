@@ -87,6 +87,9 @@ for k in n_neighbors:
     print("Accuracy for n_neighbors =", k, classifier.score(X_test, y_test))
 
 # Written answers:
+# The accuracy of the decision tree is 0.855.
+# Compared to the logistic regression accuracy of 0.835, the accuracies are almost the same.
+
 # The feature that the decision tree asks about first is "is days_since_last_order <= 185.50?"
 # It makes sense for a webshop.
 
