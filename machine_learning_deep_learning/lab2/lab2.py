@@ -87,8 +87,11 @@ for k in n_neighbors:
     print("Accuracy for n_neighbors =", k, classifier.score(X_test, y_test))
 
 # Written answers:
+# The feature that the decision tree asks about first is "is days_since_last_order <= 185.50?"
+# It makes sense for a webshop.
+
 # Group with 527 customers: makes the fewest orders with a lower average value 
-#                           (average 5.6 orders last year, ~456 kr each)
+#                           (average 5.6 orders last year, 456 kr each)
 # Group with 291 customers: makes the most orders with about the same average value as the group above 
 #                           (average 11 orders last year, 460 kr each)
 # Group with 182 customers: makes a moderate number of orders, but with a higher average value 
