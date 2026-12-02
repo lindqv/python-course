@@ -99,6 +99,10 @@ for k in n_neighbors:
     print("Accuracy for n_neighbors =", k, classifier.score(X_test, y_test))
 
 # Written answers:
+# Exercise 4
+# A balcony adds 146 376 kr.
+# One extra km from the centre decreases the cost by 108 986 kr.
+
 # Exercise 9
 # The accuracy of the decision tree is 0.855.
 # Compared to the logistic regression accuracy of 0.835, the accuracies are almost the same.
