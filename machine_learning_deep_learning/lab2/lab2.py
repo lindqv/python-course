@@ -81,7 +81,21 @@ print(X.groupby("group").mean())
 print(X["group"].value_counts())
 
 n_neighbors = [1, 5, 15]
-for n in n_neighbors:
-    classifier = KNeighborsClassifier(n_neighbors=n)
+for k in n_neighbors:
+    classifier = KNeighborsClassifier(n_neighbors=k)
     classifier.fit(X_train, y_train)
-    print("Accuracy for n_neighbors =", n, classifier.score(X_test, y_test))
+    print("Accuracy for n_neighbors =", k, classifier.score(X_test, y_test))
+
+# Written answers:
+# Group with 527 customers: makes the fewest orders with a lower average value 
+#                           (average 5.6 orders last year, ~456 kr each)
+# Group with 291 customers: makes the most orders with about the same average value as the group above 
+#                           (average 11 orders last year, 460 kr each)
+# Group with 182 customers: makes a moderate number of orders, but with a higher average value 
+#                           (average 7.8 orders last year, 960 kr each)
+
+# The k value that gives me the highest accuracy for a k nearest neighbours classifier is 15.
+# Here are the accuracy results in detail:
+# Accuracy for n_neighbors = 1 0.77
+# Accuracy for n_neighbors = 5 0.825
+# Accuracy for n_neighbors = 15 0.84
