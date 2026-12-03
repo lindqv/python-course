@@ -6,7 +6,11 @@ from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression
 from sklearn.neural_network import MLPClassifier
 from sklearn.metrics import ConfusionMatrixDisplay
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+from sklearn.metrics import recall_score
 
+SHOW_PLOTS = False
 DATA = Path(__file__).parent
 digits = load_digits() # built into scikit-learn, no file needed
 churn = pd.read_csv(DATA / "churn.csv")
@@ -15,7 +19,8 @@ print(digits.data.shape)
 print(digits.target[:10])
 
 plt.imshow(digits.images[0], cmap="Greys")
-plt.show()
+if SHOW_PLOTS:
+    plt.show()
 
 y = digits.target
 X = digits.data
@@ -42,20 +47,23 @@ disp.ax_.set_title(title)
 
 print(title)
 print(disp.confusion_matrix)
-plt.show()
+if SHOW_PLOTS:
+    plt.show()
 
 plt.plot(mlp.loss_curve_)
 plt.xlabel("Epoch")
 plt.ylabel("Loss")
 plt.title(f"The loss decreases the fastest at the start.\nThe model was trained for {mlp.n_iter_} epochs")
-plt.show()
+if SHOW_PLOTS:
+    plt.show()
 
 predictions = mlp.predict(X_test)
 for (prediction, target, image) in zip(predictions, y_test, digits.images):
     if prediction != target:
         print(f"Target was {target}, but predicted {prediction}")
         plt.imshow(image, cmap="Greys")
-        plt.show()
+        if SHOW_PLOTS:
+            plt.show()
         break
 
 network_sizes = [(5,), (20,), (100,), (100, 50)]
@@ -63,6 +71,23 @@ for size in network_sizes:
     neural_network = MLPClassifier(hidden_layer_sizes=size, max_iter=1000, random_state=42)
     neural_network.fit(scaled_X_train, y_train)
     print("Neural network accuracy for size", size, round(neural_network.score(scaled_X_test, y_test), ndigits=3))
+
+
+# Using churn data
+y = churn["churned"]
+X = churn.drop(columns="churned")
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
+
+without_scaler = MLPClassifier(hidden_layer_sizes=(20,), max_iter=1000, random_state=42)
+with_scaler = make_pipeline(StandardScaler(), MLPClassifier(hidden_layer_sizes=(20,), max_iter=1000, random_state=42))
+without_scaler.fit(X_train, y_train)
+with_scaler.fit(X_train, y_train)
+
+print("Accuracy without scaler", without_scaler.score(X_test, y_test))
+print("Accuracy with scaler", with_scaler.score(X_test, y_test))
+
+print("Recall without scaler", round(recall_score(y_true=y_test, y_pred=without_scaler.predict(X_test)), ndigits=3))
+print("Recall with scaler", round(recall_score(y_true=y_test, y_pred=with_scaler.predict(X_test)), ndigits=3))
 
 # Written answers
 # Incorrectly classified digits in the confusion matrix:
