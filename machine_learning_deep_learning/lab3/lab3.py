@@ -44,8 +44,13 @@ disp.ax_.set_title(title)
 
 print(title)
 print(disp.confusion_matrix)
+#plt.show()
 
-plt.show()
+network_sizes = [(5,), (20,), (100,), (100, 50)]
+for size in network_sizes:
+    neural_network = MLPClassifier(hidden_layer_sizes=size, max_iter=1000, random_state=42)
+    neural_network.fit(scaled_X_train, y_train)
+    print("Neural network accuracy for size", size, round(neural_network.score(scaled_X_test, y_test), ndigits=3))
 
 # Written answers
 # Incorrectly classified digits in the confusion matrix:
@@ -53,3 +58,8 @@ plt.show()
 # 6 was classified as 8, 1 time
 # 1 was classified as 8, 2 times
 # 0 was classified as 4, 1 time
+
+# Trying neural networks of different sizes:
+# The sizes (20,), (100,), (100, 50) all give the same accuracy value of 0.981.
+# So a bigger network is not always better.
+# The size (5,) gives a convergence warning and a lower accuracy of 0.928.
