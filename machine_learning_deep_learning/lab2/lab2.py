@@ -59,7 +59,7 @@ print("Stayed", (churn["churned"] == 0).sum())
 
 # Exercise 7
 y = churn["churned"]
-X = churn.drop(columns="churned")
+X = churn.drop(columns=["churned", "customer_id"])
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
 
 logistic_regression = LogisticRegression(max_iter=1000)
@@ -120,8 +120,8 @@ for k in n_neighbors:
 #                           (average 7.8 orders last year, 960 kr each)
 
 # Exercise 12
-# The k value that gives me the highest accuracy for a k nearest neighbours classifier is 15.
+# A k value of 5 and 15 both give the highest accuracy of 0.83.
 # Here are the accuracy results in detail:
-# Accuracy for n_neighbors = 1 0.77
-# Accuracy for n_neighbors = 5 0.825
-# Accuracy for n_neighbors = 15 0.84
+# Accuracy for n_neighbors = 1 0.745
+# Accuracy for n_neighbors = 5 0.83
+# Accuracy for n_neighbors = 15 0.83
