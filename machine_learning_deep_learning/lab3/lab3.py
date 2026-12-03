@@ -75,7 +75,7 @@ for size in network_sizes:
 
 # Using churn data
 y = churn["churned"]
-X = churn.drop(columns="churned")
+X = churn.drop(columns=["churned", "customer_id"])
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
 
 without_scaler = MLPClassifier(hidden_layer_sizes=(20,), max_iter=1000, random_state=42)
@@ -86,8 +86,13 @@ with_scaler.fit(X_train, y_train)
 print("Accuracy without scaler", without_scaler.score(X_test, y_test))
 print("Accuracy with scaler", with_scaler.score(X_test, y_test))
 
-print("Recall without scaler", round(recall_score(y_true=y_test, y_pred=without_scaler.predict(X_test)), ndigits=3))
-print("Recall with scaler", round(recall_score(y_true=y_test, y_pred=with_scaler.predict(X_test)), ndigits=3))
+predictions_without = without_scaler.predict(X_test)
+predictions_with = with_scaler.predict(X_test)
+recall_without = recall_score(y_true=y_test, y_pred=predictions_without, pos_label=1, average="binary")
+recall_with = recall_score(y_true=y_test, y_pred=predictions_with, pos_label=1, average="binary")
+print("Recall without scaler", round(recall_without ,ndigits=3))
+print("Recall with scaler", round(recall_with, ndigits=3))
+
 
 # Written answers
 # Incorrectly classified digits in the confusion matrix:
