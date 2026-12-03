@@ -15,7 +15,7 @@ print(digits.data.shape)
 print(digits.target[:10])
 
 plt.imshow(digits.images[0], cmap="Greys")
-#plt.show()
+plt.show()
 
 y = digits.target
 X = digits.data
@@ -36,15 +36,19 @@ disp = ConfusionMatrixDisplay.from_estimator(
     first_neural_network,
     scaled_X_test,
     y_test,
-    #display_labels=class_names,
     cmap=plt.cm.Blues,
-    #normalize=normalize,
 )
 disp.ax_.set_title(title)
 
 print(title)
 print(disp.confusion_matrix)
-#plt.show()
+plt.show()
+
+plt.plot(first_neural_network.loss_curve_)
+plt.xlabel("Epoch")
+plt.ylabel("Loss")
+plt.title(f"The loss decreases the fastest at the start.\nThe model was trained for {first_neural_network.n_iter_} epochs")
+plt.show()
 
 network_sizes = [(5,), (20,), (100,), (100, 50)]
 for size in network_sizes:
