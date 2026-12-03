@@ -5,6 +5,7 @@ from sklearn.datasets import load_digits
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression
 from sklearn.neural_network import MLPClassifier
+from sklearn.metrics import ConfusionMatrixDisplay
 
 DATA = Path(__file__).parent
 digits = load_digits() # built into scikit-learn, no file needed
@@ -29,3 +30,26 @@ scaled_X_test = X_test / 16
 first_neural_network = MLPClassifier(hidden_layer_sizes=(50,), max_iter=1000, random_state=42)
 first_neural_network.fit(scaled_X_train, y_train)
 print("First neural network accuracy", round(first_neural_network.score(scaled_X_test, y_test), ndigits=3))
+
+title = "Confusion matrix"
+disp = ConfusionMatrixDisplay.from_estimator(
+    first_neural_network,
+    scaled_X_test,
+    y_test,
+    #display_labels=class_names,
+    cmap=plt.cm.Blues,
+    #normalize=normalize,
+)
+disp.ax_.set_title(title)
+
+print(title)
+print(disp.confusion_matrix)
+
+plt.show()
+
+# Written answers
+# Incorrectly classified digits in the confusion matrix:
+# 8 was classified as 1, 2 times
+# 6 was classified as 8, 1 time
+# 1 was classified as 8, 2 times
+# 0 was classified as 4, 1 time
