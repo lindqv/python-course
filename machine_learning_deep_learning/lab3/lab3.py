@@ -50,6 +50,14 @@ plt.ylabel("Loss")
 plt.title(f"The loss decreases the fastest at the start.\nThe model was trained for {mlp.n_iter_} epochs")
 plt.show()
 
+predictions = mlp.predict(X_test)
+for (prediction, target, image) in zip(predictions, y_test, digits.images):
+    if prediction != target:
+        print(f"Target was {target}, but predicted {prediction}")
+        plt.imshow(image, cmap="Greys")
+        plt.show()
+        break
+
 network_sizes = [(5,), (20,), (100,), (100, 50)]
 for size in network_sizes:
     neural_network = MLPClassifier(hidden_layer_sizes=size, max_iter=1000, random_state=42)
@@ -67,3 +75,6 @@ for size in network_sizes:
 # The sizes (20,), (100,), (100, 50) all give the same accuracy value of 0.981.
 # So a bigger network is not always better.
 # The size (5,) gives a convergence warning and a lower accuracy of 0.928.
+
+# Finding the first incorrect classification and displaying the image:
+# I would not have guessed the right value for this image. 
