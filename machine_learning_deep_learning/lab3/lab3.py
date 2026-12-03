@@ -27,13 +27,13 @@ print("Logistic regression model accuracy", round(logistic_regression.score(X_te
 
 scaled_X_train = X_train / 16
 scaled_X_test = X_test / 16
-first_neural_network = MLPClassifier(hidden_layer_sizes=(50,), max_iter=1000, random_state=42)
-first_neural_network.fit(scaled_X_train, y_train)
-print("First neural network accuracy", round(first_neural_network.score(scaled_X_test, y_test), ndigits=3))
+mlp = MLPClassifier(hidden_layer_sizes=(50,), max_iter=1000, random_state=42)
+mlp.fit(scaled_X_train, y_train)
+print("MLP accuracy", round(mlp.score(scaled_X_test, y_test), ndigits=3))
 
 title = "Confusion matrix"
 disp = ConfusionMatrixDisplay.from_estimator(
-    first_neural_network,
+    mlp,
     scaled_X_test,
     y_test,
     cmap=plt.cm.Blues,
@@ -44,10 +44,10 @@ print(title)
 print(disp.confusion_matrix)
 plt.show()
 
-plt.plot(first_neural_network.loss_curve_)
+plt.plot(mlp.loss_curve_)
 plt.xlabel("Epoch")
 plt.ylabel("Loss")
-plt.title(f"The loss decreases the fastest at the start.\nThe model was trained for {first_neural_network.n_iter_} epochs")
+plt.title(f"The loss decreases the fastest at the start.\nThe model was trained for {mlp.n_iter_} epochs")
 plt.show()
 
 network_sizes = [(5,), (20,), (100,), (100, 50)]
