@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 from sklearn.datasets import load_digits
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression
-from sklearn.neural_network import MLPClassifier
+from sklearn.neural_network import MLPClassifier, MLPRegressor
 from sklearn.metrics import ConfusionMatrixDisplay
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import make_pipeline
@@ -66,11 +66,11 @@ for (prediction, target, image) in zip(predictions, y_test, digits.images):
             plt.show()
         break
 
-network_sizes = [(5,), (20,), (100,), (100, 50)]
-for size in network_sizes:
-    neural_network = MLPClassifier(hidden_layer_sizes=size, max_iter=1000, random_state=42)
-    neural_network.fit(scaled_X_train, y_train)
-    print("Neural network accuracy for size", size, round(neural_network.score(scaled_X_test, y_test), ndigits=3))
+# network_sizes = [(5,), (20,), (100,), (100, 50)]
+# for size in network_sizes:
+#     neural_network = MLPClassifier(hidden_layer_sizes=size, max_iter=1000, random_state=42)
+#     neural_network.fit(scaled_X_train, y_train)
+#     print("Neural network accuracy for size", size, round(neural_network.score(scaled_X_test, y_test), ndigits=3))
 
 
 # Using churn data
@@ -97,7 +97,22 @@ with_scaler_logistic_regression = make_pipeline(StandardScaler(), LogisticRegres
 with_scaler_logistic_regression.fit(X_train, y_train)
 print("Accuracy logistic regression with scaler", with_scaler_logistic_regression.score(X_test, y_test))
 
+# Using the apartment data
+apartments = pd.read_csv(DATA / "apartments.csv")
+y = apartments["price_kr"]
+X = apartments.drop(columns="price_kr")
+X = pd.get_dummies(data=X, columns=["district"], dtype=int)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+print("Train shape", X_train.shape, y_train.shape)
+print("Test shape", X_test.shape, y_test.shape)
 
+y_scaler = StandardScaler()
+y_train_scaled = y_scaler.fit_transform(y_train.to_frame()).ravel()
+y_test_scaled = y_scaler.fit_transform(y_test.to_frame()).ravel()
+
+apartment_mlp = make_pipeline(StandardScaler(), MLPRegressor(hidden_layer_sizes=(50, 50), max_iter=5000, random_state=42))
+apartment_mlp.fit(X_train, y_train_scaled)
+print("Accuracy apartment mlp", apartment_mlp.score(X_test, y_test_scaled))
 
 # Written answers
 # Incorrectly classified digits in the confusion matrix:
