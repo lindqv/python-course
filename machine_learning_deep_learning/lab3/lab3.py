@@ -10,7 +10,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import make_pipeline
 from sklearn.metrics import recall_score
 
-SHOW_PLOTS = False
+SHOW_PLOTS = True
 DATA = Path(__file__).parent
 digits = load_digits() # built into scikit-learn, no file needed
 churn = pd.read_csv(DATA / "churn.csv")
@@ -66,11 +66,11 @@ for (prediction, target, image) in zip(predictions, y_test, digits.images):
             plt.show()
         break
 
-# network_sizes = [(5,), (20,), (100,), (100, 50)]
-# for size in network_sizes:
-#     neural_network = MLPClassifier(hidden_layer_sizes=size, max_iter=1000, random_state=42)
-#     neural_network.fit(scaled_X_train, y_train)
-#     print("Neural network accuracy for size", size, round(neural_network.score(scaled_X_test, y_test), ndigits=3))
+network_sizes = [(5,), (20,), (100,), (100, 50)]
+for size in network_sizes:
+    neural_network = MLPClassifier(hidden_layer_sizes=size, max_iter=1000, random_state=42)
+    neural_network.fit(scaled_X_train, y_train)
+    print("Neural network accuracy for size", size, round(neural_network.score(scaled_X_test, y_test), ndigits=3))
 
 
 # Using churn data
