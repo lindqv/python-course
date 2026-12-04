@@ -83,8 +83,8 @@ with_scaler = make_pipeline(StandardScaler(), MLPClassifier(hidden_layer_sizes=(
 without_scaler.fit(X_train, y_train)
 with_scaler.fit(X_train, y_train)
 
-print("Accuracy without scaler", without_scaler.score(X_test, y_test))
-print("Accuracy with scaler", with_scaler.score(X_test, y_test))
+print("Accuracy neural network without scaler", without_scaler.score(X_test, y_test))
+print("Accuracy neural network with scaler", with_scaler.score(X_test, y_test))
 
 predictions_without = without_scaler.predict(X_test)
 predictions_with = with_scaler.predict(X_test)
@@ -92,6 +92,11 @@ recall_without = recall_score(y_true=y_test, y_pred=predictions_without, pos_lab
 recall_with = recall_score(y_true=y_test, y_pred=predictions_with, pos_label=1, average="binary")
 print("Recall without scaler", round(recall_without ,ndigits=3))
 print("Recall with scaler", round(recall_with, ndigits=3))
+
+with_scaler_logistic_regression = make_pipeline(StandardScaler(), LogisticRegression())
+with_scaler_logistic_regression.fit(X_train, y_train)
+print("Accuracy logistic regression with scaler", with_scaler_logistic_regression.score(X_test, y_test))
+
 
 
 # Written answers
@@ -108,3 +113,12 @@ print("Recall with scaler", round(recall_with, ndigits=3))
 
 # Finding the first incorrect classification and displaying the image:
 # I would not have guessed the right value for this image. 
+
+# The webshop asks: 'Should we use a neural network to predict churn, or the logistic regression
+# from earlier?' Give your advice and two reasons.
+# I would choose the logistic regression. The churn data is a small table of data of numerical values, 
+# so it is better suited to a logistic regression model. If the data was images, sound, text or very large 
+# a neural network could be a better fit. Another reason to choose the logistic regression model is 
+# the slightly higher accuracy score on the test data: 0.86 compared to 0.85.
+# The logistic model is faster to train than the neural network. It is easier to interpret and understand  
+# a logistic model from its coefficients, whereras a neural network is more of a black box model.
