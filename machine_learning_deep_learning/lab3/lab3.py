@@ -3,7 +3,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.datasets import load_digits
 from sklearn.model_selection import train_test_split
-from sklearn.linear_model import LogisticRegression
+from sklearn.linear_model import LogisticRegression, LinearRegression
 from sklearn.neural_network import MLPClassifier, MLPRegressor
 from sklearn.metrics import ConfusionMatrixDisplay
 from sklearn.preprocessing import StandardScaler
@@ -112,7 +112,12 @@ y_test_scaled = y_scaler.fit_transform(y_test.to_frame()).ravel()
 
 apartment_mlp = make_pipeline(StandardScaler(), MLPRegressor(hidden_layer_sizes=(50, 50), max_iter=5000, random_state=42))
 apartment_mlp.fit(X_train, y_train_scaled)
-print("Accuracy apartment mlp", apartment_mlp.score(X_test, y_test_scaled))
+print("Accuracy apartment mlp", round(apartment_mlp.score(X_test, y_test_scaled), ndigits=3))
+
+apartment_linear_regression = LinearRegression()
+apartment_linear_regression.fit(X_train, y_train)
+print("Accuracy apartment linear regression", round(apartment_linear_regression.score(X_test, y_test), ndigits=3))
+
 
 # Written answers
 # Incorrectly classified digits in the confusion matrix:
