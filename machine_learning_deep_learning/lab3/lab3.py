@@ -100,19 +100,17 @@ print("Accuracy logistic regression with scaler", with_scaler_logistic_regressio
 # Using the apartment data
 apartments = pd.read_csv(DATA / "apartments.csv")
 y = apartments["price_kr"]
+y_scaler = StandardScaler()
+y_scaled = y_scaler.fit_transform(y.to_frame()).ravel()
 X = apartments.drop(columns="price_kr")
 X = pd.get_dummies(data=X, columns=["district"], dtype=int)
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+X_train, X_test, y_train, y_test = train_test_split(X, y_scaled, test_size=0.2, random_state=42)
 print("Train shape", X_train.shape, y_train.shape)
 print("Test shape", X_test.shape, y_test.shape)
 
-y_scaler = StandardScaler()
-y_train_scaled = y_scaler.fit_transform(y_train.to_frame()).ravel()
-y_test_scaled = y_scaler.fit_transform(y_test.to_frame()).ravel()
-
 apartment_mlp = make_pipeline(StandardScaler(), MLPRegressor(hidden_layer_sizes=(50, 50), max_iter=5000, random_state=42))
-apartment_mlp.fit(X_train, y_train_scaled)
-print("Accuracy apartment mlp", round(apartment_mlp.score(X_test, y_test_scaled), ndigits=3))
+apartment_mlp.fit(X_train, y_train)
+print("Accuracy apartment mlp", round(apartment_mlp.score(X_test, y_test), ndigits=3))
 
 apartment_linear_regression = LinearRegression()
 apartment_linear_regression.fit(X_train, y_train)
