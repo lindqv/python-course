@@ -232,7 +232,7 @@ cache*.json
 /data_analysis_visualisation/project/images
 
 # data files for machine learning and deep learning labs
-/machine_learning_deep_learning/lab*/*.csv
+/machine_learning_deep_learning/labs/lab*/*.csv
 
 # png images for machine learning and deep learning labs
 /machine_learning_deep_learning/lab*/*.png
