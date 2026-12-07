@@ -15,3 +15,4 @@ This repo contains my coursework for the Python and AI course given by Lexicon.
    - Project
 5. Machine learning and deep learning
    - Labs
+   - Project
