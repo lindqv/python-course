@@ -61,6 +61,20 @@ for question in questions:
         print(f"Time: {(end - start):.1f} seconds")
 
 # Written answers
+# Exercise 5: repeating the same question with different temperatures
+# Increasing the temperature increases the variation in the responses.
+
+# Exercise 6: remembering between calls
+# The model does not remember information between calls, so that is why the name is not remembered.
+
+# Exercise 7: knowledge cutoff
+# The knowledge cutoff answers are due to the model not having access to information that is not in its training data. 
+# The model does, at least sometimes, add to its response that it cannot provide answers beyond its knowledge cutoff. 
+
+# Exercise 8: counting letters
+# The model might get counting the letter "r" in the word "strawberry" wrong 
+# because it works in tokens, which are pieces of words, rather than letters.
+
 # Exercise 9: how a chatbot writes its answer, explained for a friend who does not code
 # The technology behind a chatbot is a large language model.
 # It splits the words in a text into chunks called tokens to be able to process them.
