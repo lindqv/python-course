@@ -59,3 +59,11 @@ for question in questions:
         end = perf_counter()
         print(response)
         print(f"Time: {(end - start):.1f} seconds")
+
+# Written answers
+# Exercise 10: model size comparison
+# The larger model takes longer time than the smaller model, but it usually gives more elaborate responses with fewer errors.
+# Question 1: Both models generate a realistic cookie recipe.
+# Question 2: Neither model has identified the first paragraph correctly yet. The model either says that it is unable to provide the first paragraph, 
+# or gives a paragraph that is not the first. The translation part seems to work well, even if the paragraph is not the correct one.
+# Question 3: Both models give elaborate summaries of ancient Greek pottery.
