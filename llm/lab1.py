@@ -14,13 +14,23 @@ print("Words in answer", len(response.message.content.split()))
 print("Tokens per word for answer", response.eval_count / len(response.message.content.split()))
 
 def ask(prompt, temperature=0.7):
-    response = ollama.chat(model=MODEL, messages=[{
-    "role": "user", 
-    "content": prompt,
-    "temperature": temperature,
-    }])
+    response = ollama.chat(model=MODEL, 
+                           options={"temperature": temperature},
+                           messages=[{
+                               "role": "user", 
+                               "content": prompt,
+                               }])
     return response.message.content
 
 print(ask("Can you greet me in three languages?"))
+
+temperatures = [0, 1.5]
+repeats = 3
+for temperature in temperatures:
+    for _ in range(repeats):
+        response = ask("Suggest one name for a new bike shop. Answer with the name only.", 
+                       temperature=temperature)
+        print("For temperature", temperature, "the response is", response)
+
 print(ask("My name is Alex."))
 print(ask("What is my name?"))
