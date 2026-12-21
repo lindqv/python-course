@@ -22,3 +22,5 @@ def ask(prompt, temperature=0.7):
     return response.message.content
 
 print(ask("Can you greet me in three languages?"))
+print(ask("My name is Alex."))
+print(ask("What is my name?"))
