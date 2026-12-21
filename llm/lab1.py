@@ -34,3 +34,6 @@ for temperature in temperatures:
 
 print(ask("My name is Alex."))
 print(ask("What is my name?"))
+
+print(ask("What is the newest version of Python you know about?"))
+print(ask("What happened in the news yesterday?"))
