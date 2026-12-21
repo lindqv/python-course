@@ -1,6 +1,8 @@
 import ollama
+from time import perf_counter
 
 MODEL = "llama3.2"
+SMALL_MODEL = "llama3.2:1b"
 
 query = "Explain what a large language model is in two sentences."
 response = ollama.chat(model=MODEL, messages=[{
@@ -13,8 +15,8 @@ print("Tokens in reponse", response.eval_count)
 print("Words in answer", len(response.message.content.split()))
 print("Tokens per word for answer", response.eval_count / len(response.message.content.split()))
 
-def ask(prompt, temperature=0.7):
-    response = ollama.chat(model=MODEL, 
+def ask(prompt, temperature=0.7, model=MODEL):
+    response = ollama.chat(model=model, 
                            options={"temperature": temperature},
                            messages=[{
                                "role": "user", 
@@ -46,3 +48,14 @@ print(ask("How many times does the letter r appear in the word straw? \
           How many times does the letter r appear in the word strawberry?"))
 print("Actual count:", "strawberry".count("r"))
 
+questions = ["Could you give me a recipe for chocolate chip cookies?",
+             "Translate the first paragraph of the French edition of 'Les Misérables' by Victor Hugo into English.",
+             "Tell me everything you know about ancient Greek pottery"]
+models = [MODEL, SMALL_MODEL]
+for question in questions:
+    for model in models:
+        start = perf_counter()
+        response = ask(question, model=model)
+        end = perf_counter()
+        print(response)
+        print(f"Time: {(end - start):.1f} seconds")
