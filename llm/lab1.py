@@ -37,3 +37,12 @@ print(ask("What is my name?"))
 
 print(ask("What is the newest version of Python you know about?"))
 print(ask("What happened in the news yesterday?"))
+
+print(ask("How many times does the letter r appear in the word strawberry?"))
+print(ask("How many times does the letter r appear in the word straw?"))
+print(ask("How many times does the letter r appear in the word berry?"))
+print(ask("How many times does the letter r appear in the word straw? \
+          How many times does the letter r appear in the word berry? \
+          How many times does the letter r appear in the word strawberry?"))
+print("Actual count:", "strawberry".count("r"))
+
