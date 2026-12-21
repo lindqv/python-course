@@ -61,6 +61,16 @@ for question in questions:
         print(f"Time: {(end - start):.1f} seconds")
 
 # Written answers
+# Exercise 9: how a chatbot writes its answer, explained for a friend who does not code
+# The technology behind a chatbot is a large language model.
+# It splits the words in a text into chunks called tokens to be able to process them.
+# A large language model creates its answer by predicting the next token in a sentence. 
+# This next token prediction ability is gained during training, where the model learns 
+# to predict the next token from large amounts of training data.
+# The temperature determines how the model picks the next token: 
+# a lower temperature means to more often pick from the next tokens with the highest probabilites,
+# a higher temperature means to more often pick token options with lower probabilites.
+
 # Exercise 10: model size comparison
 # The larger model takes longer time than the smaller model, but it usually gives more elaborate responses with fewer errors.
 # Question 1: Both models generate a realistic cookie recipe.
