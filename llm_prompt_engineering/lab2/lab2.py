@@ -3,6 +3,8 @@ import ollama
 
 MODEL = "llama3.2"
 DATA = Path(__file__).parent # the folder this .py file is in
+DATA_FOLDER_NAME = "brightline"
+DATA_PATH = f"{DATA}/{DATA_FOLDER_NAME}"
 
 def ask(prompt, system=None, temperature=0.7):
     """Send one prompt to the model and return the answer as text."""
@@ -27,4 +29,15 @@ def prompt_with_system():
     system_instructions = "You are a friendly support agent for Brightline bikes, a bike rental shop. Answer in at most 2 sentences."
     print(ask("Can I rent a bike for my 10-year-old?", system=system_instructions))
 
-prompt_with_system()
+def prompt_with_price_list(file_name="rental_prices.txt"):
+    price_file = open(f"{DATA_PATH}/{file_name}")
+    price_list = price_file.read()
+    prompt = (
+    "How much does an e-bike cost for 3 days?\n"
+    "###\n"
+    f"{price_list}"
+    "###"
+    )
+    print(ask(prompt))
+
+prompt_with_price_list()
