@@ -39,6 +39,7 @@ def prompt_with_price_list(file_name="rental_prices.txt"):
     "###"
     )
     print(ask(prompt))
+    price_file.close()
 
 def prompt_with_price_list_formats(file_name="rental_prices.txt"):
     price_file = open(f"{DATA_PATH}/{file_name}")
@@ -54,5 +55,6 @@ def prompt_with_price_list_formats(file_name="rental_prices.txt"):
         "###"
         )
         print(ask(prompt))
+    price_file.close()
 
 prompt_with_price_list_formats()
