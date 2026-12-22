@@ -142,6 +142,12 @@ def calculate_price_step_by_step(price_file_name="rental_prices.txt", membership
 def calculate_price_manually():
     print(f"Price calculated manually: {2 * 35 * 4 * 0.85 * 0.90:.2f} euro")
 
-calculate_price()
-calculate_price_step_by_step()
-calculate_price_manually()
+def compare_instructions():
+    print("Telling the model what not to do:")
+    print(ask("Explain how e-bike batteries work. Don't use techinical words."))
+    
+    print("Telling the model what to do:")
+    print(ask("Explain how e-bike batteries work. Use words a 12-year-old understands, \
+    and compare the battery to something from everyday life."))
+
+compare_instructions()
