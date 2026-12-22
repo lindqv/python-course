@@ -13,7 +13,18 @@ def ask(prompt, system=None, temperature=0.7):
     response = ollama.chat(model=MODEL, messages=messages, options={"temperature": temperature})
     return response.message.content
 
-print(ask("Write about bikes."))
-print(ask("Write about bikes for a bike rental shop info page. " \
-    "Include useful information for prospective customers. " \
-    "Write in a bullet point format with at most 5 bullet points."))
+def prompt_specificity():
+    print(ask("Write about bikes."))
+    print(ask("Write about bikes for a bike rental shop info page. " \
+        "Include useful information for prospective customers. " \
+        "Write in a bullet point format with at most 5 bullet points."))
+
+def prompt_with_system():
+    print("Without system:")
+    print(ask("Can I rent a bike for my 10-year-old?"))
+
+    print("With system:")
+    system_instructions = "You are a friendly support agent for Brightline bikes, a bike rental shop. Answer in at most 2 sentences."
+    print(ask("Can I rent a bike for my 10-year-old?", system=system_instructions))
+
+prompt_with_system()
