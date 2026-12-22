@@ -237,3 +237,6 @@ cache*.json
 
 # png images for machine learning and deep learning labs
 /machine_learning_deep_learning/labs/lab*/*.png
+
+# bike shop information for the prompt engineering lab
+llm_prompt_engineering/lab2/brightline
