@@ -169,7 +169,9 @@ def ask_follow_up_questions(query, price_file_name="rental_prices.txt"):
     "Answer questions and help customers in a friendly manner. " \
     "Keep responses no longer than 3 sentences." \
     "Never make up information or guess. " \
-    "If any important information is missing, ask a single follow up question.\n" \
+    "If any important information is missing, ask a single follow up question." \
+    "If a customer wants to rent a bike, give them a written confirmation without follow up questions." \
+    "If there is no important information missing, do not ask any follow up questions.\n" \
     "###\n" \
     "Bike list with prices:\n" + price_list
 
