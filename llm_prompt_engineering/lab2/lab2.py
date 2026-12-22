@@ -57,4 +57,18 @@ def prompt_with_price_list_formats(file_name="rental_prices.txt"):
         print(ask(prompt))
     price_file.close()
 
-prompt_with_price_list_formats()
+def zero_shot(file_name="customer_messages.txt"):
+    message_file = open(f"{DATA_PATH}/{file_name}")
+    all_messages = message_file.read()
+    messages = all_messages.split("---")
+    for message in messages:
+        prompt = (
+        "Classify this message as 'booking', 'repair', 'complaint', 'damage', or 'other'.\n"
+        "###\n"
+        f"{message}"
+        "###"
+        )
+        print(ask(prompt))
+    message_file.close()
+
+zero_shot()
