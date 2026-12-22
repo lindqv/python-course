@@ -101,5 +101,47 @@ def few_shot(file_name="customer_messages.txt"):
         print(ask(prompt))
     message_file.close()
 
-zero_shot()
-few_shot()
+def calculate_price(price_file_name="rental_prices.txt", membership_file_name="membership.txt"):
+    price_file = open(f"{DATA_PATH}/{price_file_name}")
+    price_list = price_file.read()
+    membership_file = open(f"{DATA_PATH}/{membership_file_name}")
+    membership_info = membership_file.read()
+
+    prompt = (
+    "A member rents 2 e-bikes for 4 days. What is the total price?\n"
+    "Answer only with the total price.\n"
+    "###\n"
+    f"{price_list}"
+    "###\n"
+    f"{membership_info}"
+    "###"
+    )
+    print(ask(prompt))
+    price_file.close()
+    membership_file.close()
+
+def calculate_price_step_by_step(price_file_name="rental_prices.txt", membership_file_name="membership.txt"):
+    price_file = open(f"{DATA_PATH}/{price_file_name}")
+    price_list = price_file.read()
+    membership_file = open(f"{DATA_PATH}/{membership_file_name}")
+    membership_info = membership_file.read()
+
+    prompt = (
+    "A member rents 2 e-bikes for 4 days. What is the total price?\n"
+    "Calculate the price step by step.\n"
+    "###\n"
+    f"{price_list}"
+    "###\n"
+    f"{membership_info}"
+    "###"
+    )
+    print(ask(prompt))
+    price_file.close()
+    membership_file.close()
+
+def calculate_price_manually():
+    print(f"Price calculated manually: {2 * 35 * 4 * 0.85 * 0.90:.2f} euro")
+
+calculate_price()
+calculate_price_step_by_step()
+calculate_price_manually()
