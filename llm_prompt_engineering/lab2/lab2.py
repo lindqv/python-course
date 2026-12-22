@@ -40,4 +40,19 @@ def prompt_with_price_list(file_name="rental_prices.txt"):
     )
     print(ask(prompt))
 
-prompt_with_price_list()
+def prompt_with_price_list_formats(file_name="rental_prices.txt"):
+    price_file = open(f"{DATA_PATH}/{file_name}")
+    price_list = price_file.read()
+    formats = ["Create a bullet list with the four bike types", 
+                 "Create a Markdown table with bike type and price per day.", 
+                 "What is the cheapest bike type? Answer in one word."]
+    for question in formats:
+        prompt = (
+        f"{question}\n"
+        "###\n"
+        f"{price_list}"
+        "###"
+        )
+        print(ask(prompt))
+
+prompt_with_price_list_formats()
