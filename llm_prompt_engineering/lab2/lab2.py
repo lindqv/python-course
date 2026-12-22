@@ -162,6 +162,21 @@ def cargo_bike_product_text_v3():
     "Mention that the cargo bike costs 45 euro per day to rent, and that the bike fits two children." \
     "The product text should be exactly 3 sentences long."))
 
-cargo_bike_product_text_v1()
-cargo_bike_product_text_v2()
-cargo_bike_product_text_v3()
+def ask_follow_up_questions(query, price_file_name="rental_prices.txt"):
+    price_file = open(f"{DATA_PATH}/{price_file_name}")
+    price_list = price_file.read()
+    system_prompt = "You are an employee at the Brightline Bike rental shop. " \
+    "Answer questions and help customers in a friendly manner. " \
+    "Keep responses no longer than 3 sentences." \
+    "Never make up information or guess. " \
+    "If any important information is missing, ask a single follow up question.\n" \
+    "###\n" \
+    "Bike list with prices:\n" + price_list
+
+    response = ask(query, system=system_prompt)
+    print(response)
+
+    price_file.close()
+
+ask_follow_up_questions("I want to rent a bike")
+ask_follow_up_questions("I want to rent a city bike for 2 days from Monday")
