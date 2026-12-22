@@ -145,9 +145,23 @@ def calculate_price_manually():
 def compare_instructions():
     print("Telling the model what not to do:")
     print(ask("Explain how e-bike batteries work. Don't use techinical words."))
-    
+
     print("Telling the model what to do:")
     print(ask("Explain how e-bike batteries work. Use words a 12-year-old understands, \
     and compare the battery to something from everyday life."))
 
-compare_instructions()
+def cargo_bike_product_text_v1():
+    print(ask("Create a product text for the cargo bike."))
+
+def cargo_bike_product_text_v2():
+    print(ask("Create a product text for the cargo bike for the bike rental company Brightline." \
+    "The cargo bike costs 45 euro per day to rent. The bike fits two children."))
+
+def cargo_bike_product_text_v3():
+    print(ask("Create a product text for the cargo bike for the bike rental company Brightline." \
+    "Mention that the cargo bike costs 45 euro per day to rent, and that the bike fits two children." \
+    "The product text should be exactly 3 sentences long."))
+
+cargo_bike_product_text_v1()
+cargo_bike_product_text_v2()
+cargo_bike_product_text_v3()
