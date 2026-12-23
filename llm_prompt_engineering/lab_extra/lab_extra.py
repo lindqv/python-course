@@ -31,4 +31,24 @@ def summarise_messages(file_name="customer_messages.txt"):
         print(summarise(message))
     message_file.close()
 
-summarise_messages()
+def json_summary(text):
+    prompt = f"""
+    Extract the customer's name, bike type, and problem from the customer message that follows.
+    ###
+    Message to summarise:
+    {text}"""
+    print(prompt)
+    response = ollama.chat(model=MODEL, 
+                           messages=[{"role": "user", "content": prompt}],
+                           format="json")
+    return response.message.content
+
+def first_message_json(file_name="customer_messages.txt"):
+    message_file = open(f"{DATA_PATH}/{file_name}")
+    all_messages = message_file.read()
+    messages = all_messages.split("---")
+    first_message = messages[0]
+    print(json_summary(first_message))
+    message_file.close()
+
+first_message_json()
