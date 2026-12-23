@@ -127,6 +127,31 @@ def write_reply(ticket):
     """
     return ask(prompt, system)
 
+def check_reply(reply):
+    prompt = f"""
+    Check if this email response is in accordance to company info, guidelines and policies:
+    {reply}
+    """
+    
+    system = f"""
+    You are customer support employee Brightline Bike Shop.
+    ###
+    Task:
+    Check that each sentence of customer service email replies 
+    is in accordance with the company info, guidelines and policies.
+
+    ###
+    Format:
+    A list of every sentence that the policy does NOT support.
+    Respond 'OK' if everything is supported.
+
+    ### 
+    Context:
+    Company info, guidelines, and policies:
+    {get_company_info()}
+    """
+    return ask(prompt, system)
+
 def create_ticket_write_reply(file_name="customer_messages.txt"):
     message_file = open(f"{DATA_PATH}/{file_name}")
     all_messages = message_file.read()
@@ -137,6 +162,7 @@ def create_ticket_write_reply(file_name="customer_messages.txt"):
             reply = write_reply(ticket)
             print("Ticket:", ticket)
             print("Reply:", reply)
+            print("Self-check:", check_reply(reply))
         else:
             print("No ticket was created.")
     message_file.close()
