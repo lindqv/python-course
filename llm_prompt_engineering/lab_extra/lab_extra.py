@@ -84,12 +84,23 @@ def messages_json(file_name="customer_messages.txt"):
         print(json_schema_summary(message))
     message_file.close()
 
+def get_company_info():
+    info = ""
+    file_names = ["booking_and_cancellation.txt", "damage_and_theft.txt", "delivery.txt", 
+                  "membership.txt", "opening_hours.txt", "rental_prices.txt", "repairs.txt"]
+    for file_name in file_names:
+        file = open(f"{DATA_PATH}/{file_name}")
+        info += file.read()
+        info += "\n"
+        file.close()
+    return info
+
 def write_reply(ticket):
     prompt = f"""
     Write an email to reply to the customer that created the following customer support ticket:
     {ticket}
     """
-
+    
     system = f"""
     You are a writing expert, specialised in writing customer support emails.
     You are employed at Brightline Bike Shop.
@@ -103,10 +114,16 @@ def write_reply(ticket):
     The length should be at most 3 paragraphs.
     Do not add any placeholders in the email signature.
 
+    ### 
+    Context:
+    Company info, guidelines, and policies:
+    {get_company_info()}
     ###
     Constraints: 
     Do not add any information that is not already provided. 
     If there is information missing, ask a follow up question.
+    All answers must be in line with the company's support guidelines and policies.
+    Do not give out discounts unless indicated by the policies.
     """
     return ask(prompt, system)
 
