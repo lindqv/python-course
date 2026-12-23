@@ -188,11 +188,25 @@ ask_follow_up_questions("I want to rent a city bike for 2 days from Monday")
 # Task: Rewrite the prompt "help me with an email to a customer"
 # using role, task, context, format, examples, constraints.
 
-# Role: You are a writing expert, specialised in writing customer support emails.
-# Task: Assist with email writing.
-# Context: The company's customer support guidelines and policies
-# Format: Emails with a helpful, kind, and calm tone. The length should be at most 3 paragraphs.
-# Examples: 
-# Constraints: Do not add any information that is not already in the email draft. 
-#              If there is information missing, ask a follow up question.
-#              All answers must be in line with the company's support guidelines and policies.
+# Role:         You are a writing expert, specialised in writing customer support emails.
+# Task:         Assist with email writing.
+# Context:      The company's customer support guidelines and policies.
+# Format:       Emails with a helpful, kind, and calm tone. The length should be at most 3 paragraphs.
+# Examples:     Write a reply to this customer email:
+#               Hi, I need an extra helmet for my bike rental on Tuesday. 
+#               Could I pick it up at the central station shop?
+#               Kind regards,
+#               Sophie
+#
+#               Reply:
+#               Hi Sophie, thank you for your email!
+#               Of course we can help you with an extra helmet.
+#               Come by the central station bike shop any time before Tuesday and the staff can help you.
+#               Let me know if you have any other questions.
+#               Have a nice day!
+#               Kind regards,
+#               Brightline Customer Support Team
+#           
+# Constraints:  Do not add any information that is not already provided. 
+#               If there is information missing, ask a follow up question.
+#               All answers must be in line with the company's support guidelines and policies.
