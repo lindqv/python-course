@@ -1,6 +1,8 @@
 from pathlib import Path
 import ollama
 import json
+from pydantic import BaseModel
+from typing import Literal
 
 MODEL = "llama3.2"
 DATA = Path(__file__).parent # the folder this .py file is in
@@ -51,4 +53,31 @@ def first_message_json(file_name="customer_messages.txt"):
     print(json_summary(first_message))
     message_file.close()
 
-first_message_json()
+class Ticket(BaseModel):
+    category: Literal["booking", "repair", "complaint", "damage", "other"]
+    urgency: int # 1-5
+    customer_name: str | None
+    summary: str
+
+def json_schema_summary(text):
+    prompt = f"""
+    Extract the category, urgency, customer and a one sentence summary for the customer message that follows.
+    ###
+    Message to summarise:
+    {text}"""
+    response = ollama.chat(model=MODEL, 
+                           messages=[{"role": "user", "content": prompt}],
+                           format=Ticket.model_json_schema())
+    ticket = Ticket.model_validate_json(response.message.content)
+    return ticket.model_dump_json()
+
+def messages_json(file_name="customer_messages.txt"):
+    message_file = open(f"{DATA_PATH}/{file_name}")
+    all_messages = message_file.read()
+    messages = all_messages.split("---")
+    for message in messages:
+        print(json_schema_summary(message))
+    message_file.close()
+
+messages_json()
+
