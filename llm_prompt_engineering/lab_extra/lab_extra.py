@@ -76,7 +76,6 @@ def json_schema_summary(text):
             if attempt == 1:
                 return None
 
-
 def messages_json(file_name="customer_messages.txt"):
     message_file = open(f"{DATA_PATH}/{file_name}")
     all_messages = message_file.read()
@@ -85,5 +84,46 @@ def messages_json(file_name="customer_messages.txt"):
         print(json_schema_summary(message))
     message_file.close()
 
-messages_json()
+def write_reply(ticket):
+    prompt = f"""
+    Write an email to reply to the customer that created the following customer support ticket:
+    {ticket}
+    """
+
+    system = f"""
+    You are a writing expert, specialised in writing customer support emails.
+    You are employed at Brightline Bike Shop.
+    ###
+    Task:
+    Write emails in response to customer support tickets.
+
+    ###
+    Format:
+    Write emails with a helpful, kind, and calm tone. 
+    The length should be at most 3 paragraphs.
+    Do not add any placeholders in the email signature.
+
+    ###
+    Constraints: 
+    Do not add any information that is not already provided. 
+    If there is information missing, ask a follow up question.
+    """
+    return ask(prompt, system)
+
+def create_ticket_write_reply(file_name="customer_messages.txt"):
+    message_file = open(f"{DATA_PATH}/{file_name}")
+    all_messages = message_file.read()
+    messages = all_messages.split("---")
+    for message in messages:
+        ticket = json_schema_summary(message)
+        if ticket:
+            reply = write_reply(ticket)
+            print("Ticket:", ticket)
+            print("Reply:", reply)
+        else:
+            print("No ticket was created.")
+    message_file.close()
+
+
+create_ticket_write_reply()
 
