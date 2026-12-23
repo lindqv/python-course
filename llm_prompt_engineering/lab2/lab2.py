@@ -182,3 +182,17 @@ def ask_follow_up_questions(query, price_file_name="rental_prices.txt"):
 
 ask_follow_up_questions("I want to rent a bike")
 ask_follow_up_questions("I want to rent a city bike for 2 days from Monday")
+
+# Written answers
+
+# Task: Rewrite the prompt "help me with an email to a customer"
+# using role, task, context, format, examples, constraints.
+
+# Role: You are a writing expert, specialised in writing customer support emails.
+# Task: Assist with email writing.
+# Context: The company's customer support guidelines and policies
+# Format: Emails with a helpful, kind, and calm tone. The length should be at most 3 paragraphs.
+# Examples: 
+# Constraints: Do not add any information that is not already in the email draft. 
+#              If there is information missing, ask a follow up question.
+#              All answers must be in line with the company's support guidelines and policies.
