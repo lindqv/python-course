@@ -1,7 +1,7 @@
 from pathlib import Path
 import ollama
 import json
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError
 from typing import Literal
 
 MODEL = "llama3.2"
@@ -68,8 +68,14 @@ def json_schema_summary(text):
     response = ollama.chat(model=MODEL, 
                            messages=[{"role": "user", "content": prompt}],
                            format=Ticket.model_json_schema())
-    ticket = Ticket.model_validate_json(response.message.content)
-    return ticket.model_dump_json()
+    for attempt in range(2):
+        try:
+            ticket = Ticket.model_validate_json(response.message.content)
+            return ticket.model_dump_json()
+        except ValidationError:
+            if attempt == 1:
+                return None
+
 
 def messages_json(file_name="customer_messages.txt"):
     message_file = open(f"{DATA_PATH}/{file_name}")
