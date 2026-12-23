@@ -1,5 +1,6 @@
 from pathlib import Path
 import ollama
+import json
 
 MODEL = "llama3.2"
 DATA = Path(__file__).parent # the folder this .py file is in
@@ -37,11 +38,10 @@ def json_summary(text):
     ###
     Message to summarise:
     {text}"""
-    print(prompt)
     response = ollama.chat(model=MODEL, 
                            messages=[{"role": "user", "content": prompt}],
                            format="json")
-    return response.message.content
+    return json.loads(response.message.content)
 
 def first_message_json(file_name="customer_messages.txt"):
     message_file = open(f"{DATA_PATH}/{file_name}")
