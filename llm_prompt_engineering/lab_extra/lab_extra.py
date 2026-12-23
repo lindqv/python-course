@@ -16,7 +16,11 @@ def ask(prompt, system=None, temperature=0.7):
     return response.message.content
 
 def summarise(text):
-    prompt = f"Give a one sentence summary of the message that follows: {text}"
+    prompt = f"""
+    Give a one sentence summary of the message that follows.
+    ###
+    Message to summarise:
+    {text}"""
     return ask(prompt)
 
 def summarise_messages(file_name="customer_messages.txt"):
