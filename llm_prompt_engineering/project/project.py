@@ -26,7 +26,8 @@ def extract_job(text: str) -> JobAd:
 Extract information from the following job ad.
 ### 
 Definitions:
-Must-have: Skills mentioned in the job ads as requirements that must be fulfilled to be eligible for the role.
+Must-have: Skills mentioned in the job ad as requirements that must be fulfilled to be eligible for the role.
+Nice-to-have: Optional, bonus skills mentioned in the job ad that are not a must-have. Having these skills makes for a stronger candidate, but they are not required for the role.
 ###
 Format:
 When the type "str | None" is used, use a string only when a value is specified. Use None otherwise.
