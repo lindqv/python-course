@@ -23,10 +23,14 @@ class JobAd(BaseModel):
 
 def extract_job(text: str) -> JobAd:
     prompt = f"""
-    Extract information from the following job ad.
-    ###
-    Job ad to extraxt information from:
-    {text}"""
+Extract information from the following job ad.
+###
+Format:
+When the type "str | None" is used, use a string only when a value is specified. Use None otherwise.
+###
+Job ad to extraxt information from:
+{text}
+"""
     response = ollama.chat(model=MODEL, 
                            messages=[{"role": "user", "content": prompt}],
                            format=JobAd.model_json_schema(),
