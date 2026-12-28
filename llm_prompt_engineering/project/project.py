@@ -48,6 +48,10 @@ def main():
             file_content = file.read()
             file.close()
 
-            print(extract_job(file_content))
+            job = extract_job(file_content)
+            if job:
+                print(job)
+            else:
+                print("Error: No job was extracted")
 
 main()
