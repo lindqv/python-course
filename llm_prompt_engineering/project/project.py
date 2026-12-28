@@ -91,7 +91,8 @@ def calculate_maximum(label: pd.DataFrame) -> int:
     return maximum
 
 def main():
-    total = 0
+    total_score = 0
+    maximum_total = 0
     job_labels = read_csv_file(f"{PROJECT_DATA_PATH}/job_labels.csv")
     job_ad_directory = f"{PROJECT_DATA_PATH}/job_ads"
     for job_file_name in os.listdir(job_ad_directory):
@@ -101,11 +102,16 @@ def main():
             print(job)
             job_label = job_labels[job_labels["file"] == job_file_name]
             score = calculate_score(job, job_label)
-            total += score
+            maximum = calculate_maximum(job_label)
+            total_score += score
+            maximum_total += maximum
+
             print("Score", score)
-            print("Maximum possible score", calculate_maximum(job_label))
+            print("Maximum possible score", maximum)
         else:
             print("Error: No job was extracted")
-    print("Total for all job ads", total)
+    print("Total score for all job ads", total_score)
+    print("Maximum possible total", maximum_total)
+
 
 main()
