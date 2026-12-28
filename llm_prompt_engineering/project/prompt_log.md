@@ -78,3 +78,70 @@ Job ad to extraxt information from:
 {text}
 ```
 Score: 49
+
+- Trying out another description to avoid "unknown" etc.
+```
+Extract information from the following job ad.
+### 
+Definitions:
+Must-have: Skills mentioned in the job ad as requirements that must be fulfilled to be eligible for the role.
+Nice-to-have: Optional, bonus skills mentioned in the job ad that are not a must-have. Having these skills makes for a stronger candidate, but they are not required for the role.
+###
+Format:
+Use None if a string value is unspecified. Do not use the string "None".
+###
+Job ad to extraxt information from:
+{text}
+```
+Score: 49
+
+- Trying out a new format description for unspecified values. 
+```
+Extract information from the following job ad.
+### 
+Definitions:
+Must-have: Skills mentioned in the job ad as requirements that must be fulfilled to be eligible for the role.
+Nice-to-have: Optional, bonus skills mentioned in the job ad that are not a must-have. Having these skills makes for a stronger candidate, but they are not required for the role.
+###
+Format:
+Use None if a string value is unspecified. 
+Do not use string values like "unknown", "unspecified", "none specified".
+###
+Job ad to extraxt information from:
+{text}
+```
+Score: 50
+
+- Adding an example
+```
+Extract information from the following job ad.
+###
+Example job ad:
+Python Developer - XYZ Software
+
+As a Python Developer at XYZ Software you will build software as a part of a cross-functional team. 
+You will design, build and maintain readable and testable Python services.
+
+For this role we are looking for someone with at least 4 years of experience as a Python developer.
+
+Must have: Python, Git, SQL.
+Nice to have: Data pipelines, Rust.
+
+This is a remote job.
+
+Response to example:
+title='Python Developer' company='XYZ Software' level='mid' remote='remote' must_have=['Python', 'Git', 'SQL'] nice_to_have=['Data pipelines', 'Rust'] salary=None deadline=None
+### 
+Definitions:
+Must-have: Skills mentioned in the job ad as requirements that must be fulfilled to be eligible for the role.
+Nice-to-have: Optional, bonus skills mentioned in the job ad that are not a must-have. Having these skills makes for a stronger candidate, but they are not required for the role.
+###
+Format:
+Use None if a string value is unspecified. 
+Do not use string values like "unknown", "unspecified", "none specified".
+###
+Job ad to extract information from:
+{text}
+```
+Score: 48
+This significantly ameliorated the problem with None from earlier, though the model still uses the string "None" sometimes.

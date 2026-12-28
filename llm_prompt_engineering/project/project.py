@@ -24,15 +24,32 @@ class JobAd(BaseModel):
 def extract_job(text: str) -> JobAd:
     prompt = f"""
 Extract information from the following job ad.
+###
+Example job ad:
+Python Developer - XYZ Software
+
+As a Python Developer at XYZ Software you will build software as a part of a cross-functional team. 
+You will design, build and maintain readable and testable Python services.
+
+For this role we are looking for someone with at least 4 years of experience as a Python developer.
+
+Must have: Python, Git, SQL.
+Nice to have: Data pipelines, Rust.
+
+This is a remote job.
+
+Response to example:
+title='Python Developer' company='XYZ Software' level='mid' remote='remote' must_have=['Python', 'Git', 'SQL'] nice_to_have=['Data pipelines', 'Rust'] salary=None deadline=None
 ### 
 Definitions:
 Must-have: Skills mentioned in the job ad as requirements that must be fulfilled to be eligible for the role.
 Nice-to-have: Optional, bonus skills mentioned in the job ad that are not a must-have. Having these skills makes for a stronger candidate, but they are not required for the role.
 ###
 Format:
-When the type "str | None" is used, use a string only when a value is specified. Use None otherwise.
+Use None if a string value is unspecified. 
+Do not use string values like "unknown", "unspecified", "none specified".
 ###
-Job ad to extraxt information from:
+Job ad to extract information from:
 {text}
 """
     response = ollama.chat(model=MODEL, 
@@ -100,6 +117,8 @@ def main():
         job = extract_job(file_content)
         if job:
             print(job)
+            print("salary type", type(job.salary))
+            print("deadline type", type(job.deadline))
             job_label = job_labels[job_labels["file"] == job_file_name]
             score = calculate_score(job, job_label)
             maximum = calculate_maximum(job_label)
