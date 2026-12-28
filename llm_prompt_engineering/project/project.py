@@ -48,24 +48,27 @@ def read_file(path: str) -> str:
 def read_csv_file(path: str) -> pd.DataFrame:
     return pd.read_csv(path)
 
-def compare_labels(job: JobAd, label):
+def calculate_score(job: JobAd, label: pd.DataFrame):
     score = 0
     keys_to_check = ["level", "remote", "must_have"]
+    keys_with_lists = ["must_have"]
     job_dictionary = job.model_dump()
     for key in keys_to_check:
-        key_exists = key in label.columns
-        print(key_exists)
-        if key_exists:
-            print("Label", label[key])
-            print("Job ad", job_dictionary[key])
-            if key == "must_have":
-                for skill in job_dictionary[key]:
-                    if skill in label[key]:
-                        score += 1
+        if key in label.columns:
+            label_value = label[key].item()
+            if key in keys_with_lists:
+                score += score_list(job_dictionary[key], label_value)
             else:
-                if label[key] == job_dictionary[key]:
+                if job_dictionary[key] == label_value:
                     score += 1
     return score
+
+def score_list(list: List[str], target: str) -> int:
+    list_score = 0
+    for skill in list:
+        if skill in target:
+            list_score += 1
+    return list_score
 
 def calculate_total(label: pd.DataFrame) -> int:
     total = 0
@@ -90,7 +93,7 @@ def main():
         if job:
             print(job)
             job_label = job_labels[job_labels["file"] == job_file_name]
-            #print("Score", compare_labels(job, job_label))
+            print("Score", calculate_score(job, job_label))
             print("Total", calculate_total(job_label))
         else:
             print("Error: No job was extracted")
