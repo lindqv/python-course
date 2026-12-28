@@ -70,18 +70,17 @@ def score_list(list: List[str], target: str) -> int:
             list_score += 1
     return list_score
 
-def calculate_total(label: pd.DataFrame) -> int:
-    total = 0
+def calculate_maximum(label: pd.DataFrame) -> int:
+    maximum = 0
     keys_to_check = ["level", "remote", "must_have"]
     keys_with_lists = ["must_have"]
     for key in keys_to_check:
         if key in keys_with_lists:
             items = label[key].item().split(";")
-            total += len(items)
+            maximum += len(items)
         else:
-            total += 1
-    return total
-
+            maximum += 1
+    return maximum
 
 def main():
     job_labels = read_csv_file(f"{PROJECT_DATA_PATH}/job_labels.csv")
@@ -94,7 +93,7 @@ def main():
             print(job)
             job_label = job_labels[job_labels["file"] == job_file_name]
             print("Score", calculate_score(job, job_label))
-            print("Total", calculate_total(job_label))
+            print("Maximum", calculate_maximum(job_label))
         else:
             print("Error: No job was extracted")
 
