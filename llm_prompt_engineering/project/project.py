@@ -40,18 +40,18 @@ def extract_job(text):
             if attempt == 1:
                 return None
 
+def read_file(path):
+    with open(path, mode="r", encoding="utf-8") as file:
+        return file.read()
+
 def main():
     directory = f"{PROJECT_DATA_PATH}/job_ads"
     for file_name in os.listdir(directory):
-        if file_name.endswith(".txt"):
-            file = open(f"{directory}/{file_name}")
-            file_content = file.read()
-            file.close()
-
-            job = extract_job(file_content)
-            if job:
-                print(job)
-            else:
-                print("Error: No job was extracted")
+        file_content = read_file(f"{directory}/{file_name}")
+        job = extract_job(file_content)
+        if job:
+            print(job)
+        else:
+            print("Error: No job was extracted")
 
 main()
