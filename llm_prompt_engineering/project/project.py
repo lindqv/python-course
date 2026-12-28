@@ -1,8 +1,14 @@
 from pydantic import BaseModel, ValidationError
 from typing import Literal, List, Optional
 import ollama
+from pathlib import Path
+import os
+
 
 MODEL = "llama3.2"
+DATA = Path(__file__).parent # the folder this .py file is in
+PROJECT_DATA_FOLDER_NAME = "project_files"
+PROJECT_DATA_PATH = f"{DATA}/{PROJECT_DATA_FOLDER_NAME}"
 
 class JobAd(BaseModel):
     title: str
@@ -33,3 +39,15 @@ def extract_job(text):
         except ValidationError:
             if attempt == 1:
                 return None
+
+def main():
+    directory = f"{PROJECT_DATA_PATH}/job_ads"
+    for file_name in os.listdir(directory):
+        if file_name.endswith(".txt"):
+            file = open(f"{directory}/{file_name}")
+            file_content = file.read()
+            file.close()
+
+            print(extract_job(file_content))
+
+main()
