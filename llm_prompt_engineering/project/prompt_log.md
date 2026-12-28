@@ -47,3 +47,18 @@ Job ad to extraxt information from:
 Score: 45
 
 The model is not using None. Will try something else for now.
+
+- Trying out adding a definition of must-have:
+```
+Extract information from the following job ad.
+### 
+Definitions:
+Must-have: Skills mentioned in the job ads as requirements that must be fulfilled to be eligible for the role.
+###
+Format:
+When the type "str | None" is used, use a string only when a value is specified. Use None otherwise.
+###
+Job ad to extraxt information from:
+{text}
+```
+Score: 51

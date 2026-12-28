@@ -24,6 +24,9 @@ class JobAd(BaseModel):
 def extract_job(text: str) -> JobAd:
     prompt = f"""
 Extract information from the following job ad.
+### 
+Definitions:
+Must-have: Skills mentioned in the job ads as requirements that must be fulfilled to be eligible for the role.
 ###
 Format:
 When the type "str | None" is used, use a string only when a value is specified. Use None otherwise.
