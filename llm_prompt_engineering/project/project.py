@@ -2,6 +2,7 @@ from pydantic import BaseModel, ValidationError
 from typing import Literal, List, Optional
 import ollama
 from pathlib import Path
+import pandas as pd
 import os
 
 
@@ -20,7 +21,7 @@ class JobAd(BaseModel):
     salary: str | None
     deadline: str | None
 
-def extract_job(text):
+def extract_job(text: str) -> JobAd:
     prompt = f"""
     Extract information from the following job ad.
     ###
@@ -35,22 +36,52 @@ def extract_job(text):
     for attempt in range(2):
         try:
             job_ad = JobAd.model_validate_json(response.message.content)
-            return job_ad.model_dump_json()
+            return job_ad
         except ValidationError:
             if attempt == 1:
                 return None
 
-def read_file(path):
+def read_file(path: str) -> str:
     with open(path, mode="r", encoding="utf-8") as file:
         return file.read()
 
+def read_csv_file(path: str) -> pd.DataFrame:
+    return pd.read_csv(path)
+
+def compare_labels(job: JobAd, label):
+    score = 0
+    keys_to_check = ["level", "remote", "must_have"]
+    job_dictionary = job.model_dump()
+    for key in keys_to_check:
+        key_exists = key in label.columns
+        print(key_exists)
+        if key_exists:
+            print("Label", label[key])
+            print("Job ad", job_dictionary[key])
+            if key == "must_have":
+                for skill in job_dictionary[key]:
+                    if skill in label[key]:
+                        score += 1
+            else:
+                if label[key] == job_dictionary[key]:
+                    score += 1
+    return score
+
+
 def main():
-    directory = f"{PROJECT_DATA_PATH}/job_ads"
-    for file_name in os.listdir(directory):
-        file_content = read_file(f"{directory}/{file_name}")
+    job_labels = read_csv_file(f"{PROJECT_DATA_PATH}/job_labels.csv")
+    
+    job_ad_directory = f"{PROJECT_DATA_PATH}/job_ads"
+    for job_file_name in os.listdir(job_ad_directory):
+        file_content = read_file(f"{job_ad_directory}/{job_file_name}")
         job = extract_job(file_content)
         if job:
             print(job)
+            job_label = job_labels[job_labels["file"] == job_file_name]
+            print("Label level", job_label["level"].item())
+            print("Label level", job_label.get("level").item())
+            print("Label company", job_label.get("company"))
+            print("Score", compare_labels(job, job_label))
         else:
             print("Error: No job was extracted")
 
