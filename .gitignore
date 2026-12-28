@@ -241,3 +241,7 @@ cache*.json
 # bike shop information for the prompt engineering labs
 llm_prompt_engineering/lab2/brightline
 llm_prompt_engineering/lab_extra/brightline
+
+# data files for for the LLM and prompt engineering project
+llm_prompt_engineering/project/project_files/cvs
+llm_prompt_engineering/project/project_files/job_ads
