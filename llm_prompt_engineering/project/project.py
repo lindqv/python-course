@@ -20,6 +20,17 @@ class JobAd(BaseModel):
     salary: str | None
     deadline: str | None
 
+class Experience(BaseModel):
+    role: str
+    place: str
+    years: int
+
+class Profile(BaseModel):
+    name: str
+    skills: List[str]
+    experience: List[Experience]
+    education: List[str]
+
 def extract_job(text: str) -> JobAd:
     prompt = f"""
 Extract information from the following job ad.
