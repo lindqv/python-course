@@ -220,13 +220,13 @@ def count_list(list: List[str], target: str) -> int:
             print("Skill", skill, "Target", target)
     return list_count
 
-def get_cvs(cv_directory_path: str) -> list[str]:
+def get_cvs(cv_directory_path: str) -> List[str]:
     cvs = []
     for cv_file_name in os.listdir(cv_directory_path):
         cvs.append(read_file(f"{cv_directory_path}/{cv_file_name}"))
     return cvs
 
-def extract_all_job_ads(job_ad_directory: str, job_labels: pd.DataFrame, verbose=True) -> list[JobAd]:
+def extract_all_job_ads(job_ad_directory: str, job_labels: pd.DataFrame, verbose=True) -> List[JobAd]:
     job_ads = []
     total_score = 0
     total_maximum = 0
@@ -259,7 +259,7 @@ def extract_all_job_ads(job_ad_directory: str, job_labels: pd.DataFrame, verbose
 
     return job_ads
 
-def extract_all_profiles(cvs: list[str]) -> list[Profile]:
+def extract_all_profiles(cvs: List[str]) -> List[Profile]:
     profiles = []
     for cv in cvs:
         profile = extract_profile(cv)
@@ -269,10 +269,16 @@ def extract_all_profiles(cvs: list[str]) -> list[Profile]:
             print("Error: No profile was extracted")
     return profiles
 
-def print_profiles(profiles: list[Profile]):
+def print_profiles(profiles: List[Profile]):
     print("Profiles:")
     for profile in profiles:
         print(profile)
+
+def rank_cvs(cvs: List[str], job_ads: List[JobAd]):
+    for number, cv in enumerate(cvs, start=1):
+        print(f"CV {number}")
+        ranking = create_ranking(job_ads, cv)
+        print_top_jobs(ranking)
 
 def main():
     job_labels = read_csv_file(f"{PROJECT_DATA_PATH}/job_labels.csv")
@@ -282,11 +288,9 @@ def main():
     cvs = get_cvs(cv_directory)
     job_ads = extract_all_job_ads(job_ad_directory, job_labels, verbose=False)
     profiles = extract_all_profiles(cvs)
-    print_profiles(profiles)
 
-    for number, cv in enumerate(cvs, start=1):
-        print(f"CV {number}")
-        ranking = create_ranking(job_ads, cv)
-        print_top_jobs(ranking)
+    print_profiles(profiles)
+    rank_cvs(cvs, job_ads)
+    
 
 main()
