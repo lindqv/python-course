@@ -84,3 +84,14 @@ Python, SQL, Git, pandas, scikit-learn, Flask, REST APIs (requests), basic Docke
 1. Junior Python Developer - Greenleaf Logistics
 2. Desarrollador/a Python Junior - Orbit Games
 3. Machine Learning Engineer - Bluepeak Energy
+
+## Ranking comparison
+The program-created and the manual ranking both agree on the number 1 choice for both CVs.  
+For both CVs both rankings agree on the jobs chosen for rank 2 and 3, but the order is swapped.  
+So the model ranked my option 2 as option 3, and my option 3 as option 2.  
+
+For CV 2 the program gave options 2 and 3 an identical score of 0.75. I do not consider them to be an equally good fit.  
+I ranked the Python junior job at Orbit Games higher as it is a true junior role. The other job is a 2-4 years of experience role, so it is not as good a fit.
+
+For CV 1 I ranked the BI Developer role higher than the Junior Python Developer role.  
+I did so because I figured a BI Developer role would be more in line with what a data analyst is looking for, even though not all the skill requirements are fulfilled.
