@@ -158,8 +158,6 @@ def main():
         job = extract_job(file_content)
         if job:
             print(job)
-            print("salary type", type(job.salary))
-            print("deadline type", type(job.deadline))
             job_label = job_labels[job_labels["file"] == job_file_name]
             score = calculate_score(job, job_label)
             maximum = calculate_maximum(job_label)
