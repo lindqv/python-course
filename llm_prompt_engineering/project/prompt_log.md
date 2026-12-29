@@ -145,3 +145,51 @@ Job ad to extract information from:
 ```
 Score: 48
 This significantly ameliorated the problem with None from earlier, though the model still uses the string "None" sometimes.
+
+## Editing the prompt to decrease inventions
+- Inventions before editing the prompt
+Total inventions: 2-3
+
+- Inventions after editing the prompt
+Total inventions: 0
+
+New prompt:
+```
+Extract information from the following job ad.
+###
+Example job ad:
+Python Developer - XYZ Software
+
+As a Python Developer at XYZ Software you will build software as a part of a cross-functional team. 
+You will design, build and maintain readable and testable Python services.
+
+For this role we are looking for someone with at least 4 years of experience as a Python developer.
+
+Must have: Python, Git, SQL.
+Nice to have: Data pipelines, Rust.
+
+This is a remote job.
+
+Response to example:
+title='Python Developer' company='XYZ Software' level='mid' remote='remote' must_have=['Python', 'Git', 'SQL'] nice_to_have=['Data pipelines', 'Rust'] salary=None deadline=None
+### 
+Definitions:
+Must-have: Skills mentioned in the job ad as requirements that must be fulfilled to be eligible for the role.
+Nice-to-have: Optional, bonus skills mentioned in the job ad that are not a must-have. Having these skills makes for a stronger candidate, but they are not required for the role.
+###
+Format:
+Use None if a string value is unspecified. 
+Do not use string values like "unknown", "unspecified", "none specified".
+
+Specify salaries as a number followed by a currency. 
+Use the same spacing formatting for the number as it has in the job ad.
+
+For must-have skills, use as few words as possible for each skill.
+
+If the job ad does not specify any must-have or nice-to-have skills, do not add any.
+Every extracted skill must be mentioned in the job ad.
+###
+Job ad to extract information from:
+{text}
+
+```

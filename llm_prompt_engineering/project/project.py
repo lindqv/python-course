@@ -47,6 +47,14 @@ Nice-to-have: Optional, bonus skills mentioned in the job ad that are not a must
 Format:
 Use None if a string value is unspecified. 
 Do not use string values like "unknown", "unspecified", "none specified".
+
+Specify salaries as a number followed by a currency. 
+Use the same spacing formatting for the number as it has in the job ad.
+
+For must-have skills, use as few words as possible for each skill.
+
+If the job ad does not specify any must-have or nice-to-have skills, do not add any.
+Every extracted skill must be mentioned in the job ad.
 ###
 Job ad to extract information from:
 {text}
@@ -138,10 +146,13 @@ def count_list(list: List[str], target: str) -> int:
     return list_count
 
 def main():
-    total_score = 0
-    maximum_total = 0
     job_labels = read_csv_file(f"{PROJECT_DATA_PATH}/job_labels.csv")
     job_ad_directory = f"{PROJECT_DATA_PATH}/job_ads"
+
+    total_score = 0
+    total_maximum = 0
+    total_inventions = 0
+
     for job_file_name in os.listdir(job_ad_directory):
         file_content = read_file(f"{job_ad_directory}/{job_file_name}")
         job = extract_job(file_content)
@@ -154,15 +165,18 @@ def main():
             maximum = calculate_maximum(job_label)
             inventions = count_invented_values(job, job_label)
             total_score += score
-            maximum_total += maximum
+            total_maximum += maximum
+            total_inventions += inventions
 
             print("Score", score)
             print("Maximum possible score", maximum)
             print("Inventions", inventions)
         else:
             print("Error: No job was extracted")
+    
     print("Total score for all job ads", total_score)
-    print("Maximum possible total", maximum_total)
+    print("Maximum possible total", total_maximum)
+    print("Total inventions", total_inventions)
 
 
 main()
