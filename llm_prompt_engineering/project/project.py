@@ -32,6 +32,11 @@ class Profile(BaseModel):
     experience: List[Experience]
     education: List[str]
 
+class SkillCheck(BaseModel):
+    skill: str
+    met: bool
+    evidence: str
+
 def extract_job(text: str) -> JobAd:
     prompt = get_prompt("job_ad_prompt.txt", text)
     response = ollama.chat(model=MODEL, 
@@ -53,6 +58,24 @@ def extract_profile(text: str) -> Profile:
     response = ollama.chat(model=MODEL, 
                            messages=[{"role": "user", "content": prompt}],
                            format=Profile.model_json_schema(),
+                           options={"temperature": 0}
+                           )
+    
+    for attempt in range(2):
+        try:
+            profile = Profile.model_validate_json(response.message.content)
+            return profile
+        except ValidationError:
+            if attempt == 1:
+                return None
+
+def skill_check_model(skill: str, cv: str) -> SkillCheck:
+    text = "Skill: " + skill + "\n" + "CV:" + "\n" + cv
+    prompt = get_prompt("skill_check_prompt.txt", text)
+    print(prompt)
+    response = ollama.chat(model=MODEL, 
+                           messages=[{"role": "user", "content": prompt}],
+                           format=SkillCheck.model_json_schema(),
                            options={"temperature": 0}
                            )
     
@@ -139,18 +162,25 @@ def count_list(list: List[str], target: str) -> int:
             print("Skill", skill, "Target", target)
     return list_count
 
+def get_cvs(cv_directory_path: str) -> str:
+    cvs = []
+    for cv_file_name in os.listdir(cv_directory_path):
+        cvs.append(read_file(f"{cv_directory_path}/{cv_file_name}"))
+    return cvs
+
+
 def main():
     job_labels = read_csv_file(f"{PROJECT_DATA_PATH}/job_labels.csv")
     job_ad_directory = f"{PROJECT_DATA_PATH}/job_ads"
     cv_directory = f"{PROJECT_DATA_PATH}/cvs"
+    cvs = get_cvs(cv_directory)
 
     total_score = 0
     total_maximum = 0
     total_inventions = 0
 
-    for cv_file_name in os.listdir(cv_directory):
-        file_content = read_file(f"{cv_directory}/{cv_file_name}")
-        profile = extract_profile(file_content)
+    for cv in cvs:
+        profile = extract_profile(cv)
         if profile:
             print(profile)
         else:
@@ -172,6 +202,10 @@ def main():
             print("Score", score)
             print("Maximum possible score", maximum)
             print("Inventions", inventions)
+
+            for skill in job.must_have:
+                for cv in cvs:
+                    skill_check_model(skill, cv)
         else:
             print("Error: No job was extracted")
     

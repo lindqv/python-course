@@ -1,0 +1,2 @@
+Your task is to check if a given skill occurs in a CV.
+###
