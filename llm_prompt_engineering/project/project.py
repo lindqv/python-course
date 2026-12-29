@@ -120,16 +120,21 @@ def count_invented_values(job: JobAd, label: pd.DataFrame) -> int:
             if key in keys_with_lists:
                 inventions += count_list(target, value)
             else:
-                if not value and target:
+                if value and not target:
                     inventions += 1
                     print("Value", value, "Target", target)
-                elif value and target and value not in target:
+                elif value and target and value.lower() not in target.lower():
                     inventions += 1
                     print("Value", value, "Target", target)
     return inventions
 
 def count_list(list: List[str], target: str) -> int:
-    return 0
+    list_count = 0
+    for skill in list:
+        if skill.lower() not in target.lower():
+            list_count += 1
+            print("Skill", skill, "Target", target)
+    return list_count
 
 def main():
     total_score = 0
