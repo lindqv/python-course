@@ -90,6 +90,7 @@ def create_ranking(job_ads: List[JobAd], cv_text: str) -> List[RankedJob]:
     return sorted(scores, key=lambda x: x.score, reverse=True)
 
 def print_top_jobs(ranking: List[RankedJob], number_of_jobs: int = 3):
+    print("Top", number_of_jobs, "jobs")
     for n in range(number_of_jobs):
         print(f"{n+1}.")
         print("Job title:", ranking[n].job.title)
@@ -225,23 +226,11 @@ def get_cvs(cv_directory_path: str) -> str:
         cvs.append(read_file(f"{cv_directory_path}/{cv_file_name}"))
     return cvs
 
-def main():
-    job_labels = read_csv_file(f"{PROJECT_DATA_PATH}/job_labels.csv")
-    job_ad_directory = f"{PROJECT_DATA_PATH}/job_ads"
-    cv_directory = f"{PROJECT_DATA_PATH}/cvs"
-    cvs = get_cvs(cv_directory)
+def extract_all_job_ads(job_ad_directory: str, job_labels: pd.DataFrame, verbose=True) -> list[JobAd]:
     job_ads = []
-
     total_score = 0
     total_maximum = 0
     total_inventions = 0
-
-    for cv in cvs:
-        profile = extract_profile(cv)
-        if profile:
-            print(profile)
-        else:
-            print("Error: No profile was extracted")
 
     for job_file_name in os.listdir(job_ad_directory):
         file_content = read_file(f"{job_ad_directory}/{job_file_name}")
@@ -256,15 +245,34 @@ def main():
             total_maximum += maximum
             total_inventions += inventions
 
-            print("Score", score)
-            print("Maximum possible score", maximum)
-            print("Inventions", inventions)
+            if verbose:
+                print("Score", score)
+                print("Maximum possible score", maximum)
+                print("Inventions", inventions)
         else:
             print("Error: No job was extracted")
-    
-    print("Total score for all job ads", total_score)
-    print("Maximum possible total", total_maximum)
-    print("Total inventions", total_inventions)
+
+    if verbose:
+        print("Total score for all job ads", total_score)
+        print("Maximum possible total", total_maximum)
+        print("Total inventions", total_inventions)
+
+    return job_ads
+
+def main():
+    job_labels = read_csv_file(f"{PROJECT_DATA_PATH}/job_labels.csv")
+    job_ad_directory = f"{PROJECT_DATA_PATH}/job_ads"
+    cv_directory = f"{PROJECT_DATA_PATH}/cvs"
+
+    cvs = get_cvs(cv_directory)
+    job_ads = extract_all_job_ads(job_ad_directory, job_labels, verbose=False)
+
+    for cv in cvs:
+        profile = extract_profile(cv)
+        if profile:
+            print(profile)
+        else:
+            print("Error: No profile was extracted")
 
     for number, cv in enumerate(cvs, start=1):
         print(f"CV {number}")
