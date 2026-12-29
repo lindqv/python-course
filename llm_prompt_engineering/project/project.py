@@ -69,8 +69,25 @@ def extract_profile(text: str) -> Profile:
             if attempt == 1:
                 return None
 
-def skill_check_model(skill_to_check: str, cv: str) -> SkillCheck:
-    text = "Skill: " + skill_to_check + "\n" + "CV:" + "\n" + cv
+def match(job: JobAd, cv_text: str) -> List[SkillCheck]:
+    skill_checks = []
+    for skill in job.must_have:
+        skill_checks.append(check_single_skill(skill, cv_text))
+    return skill_checks
+
+def check_single_skill(skill: str, cv_text: str) -> SkillCheck:
+    model_check = skill_check_model(skill, cv_text)
+    if model_check.met:
+        manual_check = skill_check_manual(skill, cv_text)
+        if manual_check.met:
+            return model_check
+        else:
+            return manual_check
+    else:
+        return model_check
+
+def skill_check_model(skill_to_check: str, cv_text: str) -> SkillCheck:
+    text = "Skill: " + skill_to_check + "\n" + "CV:" + "\n" + cv_text
     prompt = get_prompt("skill_check_prompt.txt", text)
     response = ollama.chat(model=MODEL, 
                            messages=[{"role": "user", "content": prompt}],
@@ -86,8 +103,8 @@ def skill_check_model(skill_to_check: str, cv: str) -> SkillCheck:
             if attempt == 1:
                 return None
 
-def skill_check_manual(skill_to_check: str, cv: str) -> SkillCheck:
-    lines = cv.split("\n")
+def skill_check_manual(skill_to_check: str, cv_text: str) -> SkillCheck:
+    lines = cv_text.split("\n")
     for line in lines:
         if skill_to_check in line:
             return SkillCheck(skill=skill_to_check, met=True, evidence=line)
@@ -186,12 +203,7 @@ def main():
     total_inventions = 0
 
     for cv in cvs:
-        print(skill_check_manual("SQL", cv))
-        print(skill_check_manual("Excel", cv))
-        print(skill_check_manual("JavaScript", cv))
-        print(skill_check_manual("Python", cv))
-
-        """ profile = extract_profile(cv)
+        profile = extract_profile(cv)
         if profile:
             print(profile)
         else:
@@ -214,17 +226,14 @@ def main():
             print("Maximum possible score", maximum)
             print("Inventions", inventions)
 
-            for skill in job.must_have:
-                for cv in cvs:
-                    skill_check = skill_check_model(skill, cv)
-                    if skill_check:
-                        print(skill_check)
+            for cv in cvs:
+                print(match(job, cv))
         else:
             print("Error: No job was extracted")
     
     print("Total score for all job ads", total_score)
     print("Maximum possible total", total_maximum)
-    print("Total inventions", total_inventions) """
+    print("Total inventions", total_inventions)
 
 
 main()
