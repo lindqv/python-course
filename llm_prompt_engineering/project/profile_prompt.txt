@@ -1,0 +1,27 @@
+Your task is to extract profile information from a CV.
+###
+Example:
+Amelia Mills
+Data engineer and Python developer
+
+Skills
+Python, SQL, Java, Git, CI/CD, Azure, Docker, REST APIs
+
+Experience
+2021-2025: Python Software developer, XYZ Software
+2019-2020: Java Software developer, J Consulting Group
+
+Education
+2025: Data engineering course (6 months).
+2019: Bachelor in Computer Science.
+
+Languages
+English (fluent)
+Swedish (fluent)
+
+Profile result:
+name='Amelia Mills' skills=['Python', 'SQL', 'Java', 'Git', 'CI/CD', 'Azure', 'Docker', 'REST APIs'] 
+experience=[Experience(role='Python Software developer', place='XY Software', start_year=2021, end_year=2025), Experience(role='Java Software Developer', place='J Consulting Group', start_year=2019, end_year=2020)] 
+education=['Data engineering course (6 months)', 'Bachelor in Computer Science']
+###
+CV to extract information from:

@@ -86,36 +86,7 @@ Job ad to extract information from:
                 return None
 
 def extract_profile(text: str) -> Profile:
-    prompt = f"""
-Your task is to extract profile information from a CV.
-###
-Example:
-Amelia Mills
-Data engineer and Python developer
-
-Skills
-Python, SQL, Java, Git, CI/CD, Azure, Docker, REST APIs
-
-Experience
-2021-2025: Python Software developer, XYZ Software
-2019-2020: Java Software developer, J Consulting Group
-
-Education
-2025: Data engineering course (6 months).
-2019: Bachelor in Computer Science.
-
-Languages
-English (fluent)
-Swedish (fluent)
-
-Profile result:
-name='Amelia Mills' skills=['Python', 'SQL', 'Java', 'Git', 'CI/CD', 'Azure', 'Docker', 'REST APIs'] 
-experience=[Experience(role='Python Software developer', place='XY Software', start_year=2021, end_year=2025), Experience(role='Java Software Developer', place='J Consulting Group', start_year=2019, end_year=2020)] 
-education=['Data engineering course (6 months)', 'Bachelor in Computer Science']
-###
-CV to extract information from:
-{text}
-"""
+    prompt = get_prompt("profile_prompt.txt", text)
     response = ollama.chat(model=MODEL, 
                            messages=[{"role": "user", "content": prompt}],
                            format=Profile.model_json_schema(),
@@ -129,6 +100,9 @@ CV to extract information from:
         except ValidationError:
             if attempt == 1:
                 return None
+
+def get_prompt(file_path: str, text: str) -> str:
+    return read_file(file_path) + "\n" + text
 
 def read_file(path: str) -> str:
     with open(path, mode="r", encoding="utf-8") as file:
@@ -219,28 +193,28 @@ def main():
         else:
             print("Error: No profile was extracted")
 
-    # for job_file_name in os.listdir(job_ad_directory):
-    #     file_content = read_file(f"{job_ad_directory}/{job_file_name}")
-    #     job = extract_job(file_content)
-    #     if job:
-    #         print(job)
-    #         job_label = job_labels[job_labels["file"] == job_file_name]
-    #         score = calculate_score(job, job_label)
-    #         maximum = calculate_maximum(job_label)
-    #         inventions = count_invented_values(job, job_label)
-    #         total_score += score
-    #         total_maximum += maximum
-    #         total_inventions += inventions
+    for job_file_name in os.listdir(job_ad_directory):
+        file_content = read_file(f"{job_ad_directory}/{job_file_name}")
+        job = extract_job(file_content)
+        if job:
+            print(job)
+            job_label = job_labels[job_labels["file"] == job_file_name]
+            score = calculate_score(job, job_label)
+            maximum = calculate_maximum(job_label)
+            inventions = count_invented_values(job, job_label)
+            total_score += score
+            total_maximum += maximum
+            total_inventions += inventions
 
-    #         print("Score", score)
-    #         print("Maximum possible score", maximum)
-    #         print("Inventions", inventions)
-    #     else:
-    #         print("Error: No job was extracted")
+            print("Score", score)
+            print("Maximum possible score", maximum)
+            print("Inventions", inventions)
+        else:
+            print("Error: No job was extracted")
     
-    # print("Total score for all job ads", total_score)
-    # print("Maximum possible total", total_maximum)
-    # print("Total inventions", total_inventions)
+    print("Total score for all job ads", total_score)
+    print("Maximum possible total", total_maximum)
+    print("Total inventions", total_inventions)
 
 
 main()
