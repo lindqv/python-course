@@ -70,7 +70,7 @@ def read_file(path: str) -> str:
         return file.read()
 
 def read_csv_file(path: str) -> pd.DataFrame:
-    return pd.read_csv(path)
+    return pd.read_csv(path, keep_default_na=False)
 
 def calculate_score(job: JobAd, label: pd.DataFrame) -> int:
     score = 0
