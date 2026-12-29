@@ -69,8 +69,8 @@ def extract_profile(text: str) -> Profile:
             if attempt == 1:
                 return None
 
-def skill_check_model(skill: str, cv: str) -> SkillCheck:
-    text = "Skill: " + skill + "\n" + "CV:" + "\n" + cv
+def skill_check_model(skill_to_check: str, cv: str) -> SkillCheck:
+    text = "Skill: " + skill_to_check + "\n" + "CV:" + "\n" + cv
     prompt = get_prompt("skill_check_prompt.txt", text)
     response = ollama.chat(model=MODEL, 
                            messages=[{"role": "user", "content": prompt}],
@@ -85,6 +85,14 @@ def skill_check_model(skill: str, cv: str) -> SkillCheck:
         except ValidationError:
             if attempt == 1:
                 return None
+
+def skill_check_manual(skill_to_check: str, cv: str) -> SkillCheck:
+    lines = cv.split("\n")
+    for line in lines:
+        if skill_to_check in line:
+            return SkillCheck(skill=skill_to_check, met=True, evidence=line)
+
+    return SkillCheck(skill=skill_to_check, met=False, evidence="")
 
 def get_prompt(file_path: str, text: str) -> str:
     return read_file(file_path) + "\n" + text
@@ -167,7 +175,6 @@ def get_cvs(cv_directory_path: str) -> str:
         cvs.append(read_file(f"{cv_directory_path}/{cv_file_name}"))
     return cvs
 
-
 def main():
     job_labels = read_csv_file(f"{PROJECT_DATA_PATH}/job_labels.csv")
     job_ad_directory = f"{PROJECT_DATA_PATH}/job_ads"
@@ -179,7 +186,12 @@ def main():
     total_inventions = 0
 
     for cv in cvs:
-        profile = extract_profile(cv)
+        print(skill_check_manual("SQL", cv))
+        print(skill_check_manual("Excel", cv))
+        print(skill_check_manual("JavaScript", cv))
+        print(skill_check_manual("Python", cv))
+
+        """ profile = extract_profile(cv)
         if profile:
             print(profile)
         else:
@@ -212,7 +224,7 @@ def main():
     
     print("Total score for all job ads", total_score)
     print("Maximum possible total", total_maximum)
-    print("Total inventions", total_inventions)
+    print("Total inventions", total_inventions) """
 
 
 main()
