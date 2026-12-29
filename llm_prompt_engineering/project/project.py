@@ -95,7 +95,7 @@ def print_top_jobs(ranking: List[RankedJob], number_of_jobs: int = 3):
         print(f"{n+1}.")
         print("Job title:", ranking[n].job.title)
         print("Company:", ranking[n].job.company)
-        print("Score:", ranking[n].score)
+        print(f"Score: {ranking[n].score:.2f} %")
         for skill in ranking[n].skills_met:
             print_skill_evidence(skill)
 
