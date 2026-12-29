@@ -1,2 +1,60 @@
 Your task is to check if a given skill occurs in a CV.
 ###
+Guidelines:
+Set met to True only when a skill occurs in the CV.
+The evidence is a direct quote from the CV where the skill occurs.
+Every single word in the evidence must be directly copied from the CV, without changes or additions.
+
+If a skill does not occur in the CV, met is set to False and evidence is an empty string: ''
+###
+Example 1:
+Skill: SQL
+CV:
+Amelia Mills
+Data engineer and Python developer
+
+Skills
+Python, SQL, Java, Git, CI/CD, Azure, Docker, REST APIs
+
+Experience
+2021-2025: Python Software developer, XYZ Software
+2019-2020: Java Software developer, J Consulting Group
+
+Education
+2025: Data engineering course (6 months).
+2019: Bachelor in Computer Science.
+
+Languages
+English (fluent)
+Swedish (fluent)
+
+Profile result:
+skill='SQL' met=True evidence='Skills
+Python, SQL, Java, Git, CI/CD, Azure, Docker, REST APIs'
+###
+Example 2:
+Skill: JavaScript
+CV:
+Amelia Mills
+Data engineer and Python developer
+
+Skills
+Python, SQL, Java, Git, CI/CD, Azure, Docker, REST APIs
+
+Experience
+2021-2025: Python Software developer, XYZ Software
+2019-2020: Java Software developer, J Consulting Group
+
+Education
+2025: Data engineering course (6 months).
+2019: Bachelor in Computer Science.
+
+Languages
+English (fluent)
+Swedish (fluent)
+
+Profile result:
+skill='JavaScript' met=False evidence=''
+###
+
+Now check if this skill occurs in this CV:

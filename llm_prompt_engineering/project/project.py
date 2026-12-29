@@ -72,7 +72,6 @@ def extract_profile(text: str) -> Profile:
 def skill_check_model(skill: str, cv: str) -> SkillCheck:
     text = "Skill: " + skill + "\n" + "CV:" + "\n" + cv
     prompt = get_prompt("skill_check_prompt.txt", text)
-    print(prompt)
     response = ollama.chat(model=MODEL, 
                            messages=[{"role": "user", "content": prompt}],
                            format=SkillCheck.model_json_schema(),
@@ -81,8 +80,8 @@ def skill_check_model(skill: str, cv: str) -> SkillCheck:
     
     for attempt in range(2):
         try:
-            profile = Profile.model_validate_json(response.message.content)
-            return profile
+            skill_check = SkillCheck.model_validate_json(response.message.content)
+            return skill_check
         except ValidationError:
             if attempt == 1:
                 return None
@@ -205,7 +204,9 @@ def main():
 
             for skill in job.must_have:
                 for cv in cvs:
-                    skill_check_model(skill, cv)
+                    skill_check = skill_check_model(skill, cv)
+                    if skill_check:
+                        print(skill_check)
         else:
             print("Error: No job was extracted")
     
