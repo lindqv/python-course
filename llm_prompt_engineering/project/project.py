@@ -81,7 +81,10 @@ def create_ranking(job_ads: List[JobAd], cv_text: str) -> List[RankedJob]:
         skills_met = [skill for skill in skill_checks if skill.met]
         number_of_skills_met = len(skills_met)
         total_skills = len(skill_checks)
-        score = number_of_skills_met / total_skills
+        try:
+            score = number_of_skills_met / total_skills
+        except ZeroDivisionError:
+            score = 0
         scores.append(RankedJob(job=job, skills_met=skills_met, score=score))
 
     return sorted(scores, key=lambda x: x.score, reverse=True)
@@ -92,6 +95,12 @@ def print_top_jobs(ranking: List[RankedJob], number_of_jobs: int = 3):
         print("Job title:", ranking[n].job.title)
         print("Company:", ranking[n].job.company)
         print("Score:", ranking[n].score)
+        for skill in ranking[n].skills_met:
+            print_skill_evidence(skill)
+
+def print_skill_evidence(skill: SkillCheck):
+    print("Skill:", skill.skill)
+    print("    Evidence:", skill.evidence)
 
 def match(job: JobAd, cv_text: str) -> List[SkillCheck]:
     skill_checks = []
@@ -234,7 +243,7 @@ def main():
         else:
             print("Error: No profile was extracted")
 
-    for job_file_name in ["01_greenleaf_junior_python.txt", "02_lumen_data_analyst.txt"]: #os.listdir(job_ad_directory):
+    for job_file_name in os.listdir(job_ad_directory):
         file_content = read_file(f"{job_ad_directory}/{job_file_name}")
         job = extract_job(file_content)
         if job:
@@ -250,9 +259,6 @@ def main():
             print("Score", score)
             print("Maximum possible score", maximum)
             print("Inventions", inventions)
-
-            for cv in cvs:
-                print(match(job, cv))
         else:
             print("Error: No job was extracted")
     
@@ -263,6 +269,6 @@ def main():
     for number, cv in enumerate(cvs, start=1):
         print(f"CV {number}")
         ranking = create_ranking(job_ads, cv)
-        print_top_jobs(ranking, 2)
+        print_top_jobs(ranking)
 
 main()
