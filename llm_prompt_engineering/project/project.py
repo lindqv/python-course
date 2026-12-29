@@ -109,22 +109,23 @@ def calculate_maximum(label: pd.DataFrame) -> int:
 
 def count_invented_values(job: JobAd, label: pd.DataFrame) -> int:
     inventions = 0
-    keys_to_check = ["salary", "deadline", "must_have", "nice_to_have"]
-    keys_with_lists = ["must_have", "nice_to_have"]
+    keys_to_check = ["salary", "deadline", "must_have"]
+    keys_with_lists = ["must_have"]
     job_dictionary = job.model_dump()
 
     for key in keys_to_check:
         if key in label.columns:
-            label_value = label[key].item()
+            value = label[key].item()
+            target = job_dictionary[key]
             if key in keys_with_lists:
-                inventions += count_list(job_dictionary[key], label_value)
+                inventions += count_list(target, value)
             else:
-                if not label_value and job_dictionary[key]:
+                if not value and target:
                     inventions += 1
-                    print(label, job_dictionary[key])
-                elif label_value not in job_dictionary[key]:
+                    print("Value", value, "Target", target)
+                elif value and target and value not in target:
                     inventions += 1
-                    print(label, job_dictionary[key])
+                    print("Value", value, "Target", target)
     return inventions
 
 def count_list(list: List[str], target: str) -> int:
