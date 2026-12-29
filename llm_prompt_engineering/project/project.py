@@ -37,6 +37,11 @@ class SkillCheck(BaseModel):
     met: bool
     evidence: str
 
+class RankedJob(BaseModel):
+    job: JobAd
+    skills_met: List[SkillCheck]
+    score: float
+
 def extract_job(text: str) -> JobAd:
     prompt = get_prompt("job_ad_prompt.txt", text)
     response = ollama.chat(model=MODEL, 
@@ -68,6 +73,25 @@ def extract_profile(text: str) -> Profile:
         except ValidationError:
             if attempt == 1:
                 return None
+
+def create_ranking(job_ads: List[JobAd], cv_text: str) -> List[RankedJob]:
+    scores = []
+    for job in job_ads:
+        skill_checks = match(job, cv_text)
+        skills_met = [skill for skill in skill_checks if skill.met]
+        number_of_skills_met = len(skills_met)
+        total_skills = len(skill_checks)
+        score = number_of_skills_met / total_skills
+        scores.append(RankedJob(job=job, skills_met=skills_met, score=score))
+
+    return sorted(scores, key=lambda x: x.score, reverse=True)
+
+def print_top_jobs(ranking: List[RankedJob], number_of_jobs: int = 3):
+    for n in range(number_of_jobs):
+        print(f"{n+1}.")
+        print("Job title:", ranking[n].job.title)
+        print("Company:", ranking[n].job.company)
+        print("Score:", ranking[n].score)
 
 def match(job: JobAd, cv_text: str) -> List[SkillCheck]:
     skill_checks = []
@@ -197,6 +221,7 @@ def main():
     job_ad_directory = f"{PROJECT_DATA_PATH}/job_ads"
     cv_directory = f"{PROJECT_DATA_PATH}/cvs"
     cvs = get_cvs(cv_directory)
+    job_ads = []
 
     total_score = 0
     total_maximum = 0
@@ -209,11 +234,11 @@ def main():
         else:
             print("Error: No profile was extracted")
 
-    for job_file_name in os.listdir(job_ad_directory):
+    for job_file_name in ["01_greenleaf_junior_python.txt", "02_lumen_data_analyst.txt"]: #os.listdir(job_ad_directory):
         file_content = read_file(f"{job_ad_directory}/{job_file_name}")
         job = extract_job(file_content)
         if job:
-            print(job)
+            job_ads.append(job)
             job_label = job_labels[job_labels["file"] == job_file_name]
             score = calculate_score(job, job_label)
             maximum = calculate_maximum(job_label)
@@ -235,5 +260,9 @@ def main():
     print("Maximum possible total", total_maximum)
     print("Total inventions", total_inventions)
 
+    for number, cv in enumerate(cvs, start=1):
+        print(f"CV {number}")
+        ranking = create_ranking(job_ads, cv)
+        print_top_jobs(ranking, 2)
 
 main()
