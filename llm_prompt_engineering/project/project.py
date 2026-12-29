@@ -84,6 +84,51 @@ Job ad to extract information from:
             if attempt == 1:
                 return None
 
+def extract_profile(text: str) -> Profile:
+    prompt = f"""
+Your task is to extract profile information from a CV.
+###
+Example:
+Amelia Mills
+Data engineer and Python developer
+
+Skills
+Python, SQL, Java, Git, CI/CD, Azure, Docker, REST APIs
+
+Experience
+2021-2025: Python Software developer, XYZ Software
+2019-2020: Java Software developer, J Consulting Group
+
+Education
+2025: Data engineering course (6 months).
+2019: Bachelor in Computer Science.
+
+Languages
+English (fluent)
+Swedish (fluent)
+
+Profile result:
+name='Amelia Mills' skills=['Python', 'SQL', 'Java', 'Git', 'CI/CD', 'Azure', 'Docker', 'REST APIs'] 
+experience=[Experience(role='Python Software developer', place='XY Software', years=4), Experience(role='Java Software Developer', place='J Consulting Group', years=1)] 
+education=['Data engineering course (6 months)', 'Bachelor in Computer Science']
+###
+CV to extract information from:
+{text}
+"""
+    response = ollama.chat(model=MODEL, 
+                           messages=[{"role": "user", "content": prompt}],
+                           format=Profile.model_json_schema(),
+                           options={"temperature": 0}
+                           )
+    
+    for attempt in range(2):
+        try:
+            profile = Profile.model_validate_json(response.message.content)
+            return profile
+        except ValidationError:
+            if attempt == 1:
+                return None
+
 def read_file(path: str) -> str:
     with open(path, mode="r", encoding="utf-8") as file:
         return file.read()
@@ -159,10 +204,19 @@ def count_list(list: List[str], target: str) -> int:
 def main():
     job_labels = read_csv_file(f"{PROJECT_DATA_PATH}/job_labels.csv")
     job_ad_directory = f"{PROJECT_DATA_PATH}/job_ads"
+    cv_directory = f"{PROJECT_DATA_PATH}/cvs"
 
     total_score = 0
     total_maximum = 0
     total_inventions = 0
+
+    for cv_file_name in os.listdir(cv_directory):
+        file_content = read_file(f"{cv_directory}/{cv_file_name}")
+        profile = extract_profile(file_content)
+        if profile:
+            print(profile)
+        else:
+            print("Error: No profile was extracted")
 
     for job_file_name in os.listdir(job_ad_directory):
         file_content = read_file(f"{job_ad_directory}/{job_file_name}")
