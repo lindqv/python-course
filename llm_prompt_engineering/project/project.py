@@ -220,7 +220,7 @@ def count_list(list: List[str], target: str) -> int:
             print("Skill", skill, "Target", target)
     return list_count
 
-def get_cvs(cv_directory_path: str) -> str:
+def get_cvs(cv_directory_path: str) -> list[str]:
     cvs = []
     for cv_file_name in os.listdir(cv_directory_path):
         cvs.append(read_file(f"{cv_directory_path}/{cv_file_name}"))
@@ -259,6 +259,21 @@ def extract_all_job_ads(job_ad_directory: str, job_labels: pd.DataFrame, verbose
 
     return job_ads
 
+def extract_all_profiles(cvs: list[str]) -> list[Profile]:
+    profiles = []
+    for cv in cvs:
+        profile = extract_profile(cv)
+        if profile:
+            profiles.append(profile)
+        else:
+            print("Error: No profile was extracted")
+    return profiles
+
+def print_profiles(profiles: list[Profile]):
+    print("Profiles:")
+    for profile in profiles:
+        print(profile)
+
 def main():
     job_labels = read_csv_file(f"{PROJECT_DATA_PATH}/job_labels.csv")
     job_ad_directory = f"{PROJECT_DATA_PATH}/job_ads"
@@ -266,13 +281,8 @@ def main():
 
     cvs = get_cvs(cv_directory)
     job_ads = extract_all_job_ads(job_ad_directory, job_labels, verbose=False)
-
-    for cv in cvs:
-        profile = extract_profile(cv)
-        if profile:
-            print(profile)
-        else:
-            print("Error: No profile was extracted")
+    profiles = extract_all_profiles(cvs)
+    print_profiles(profiles)
 
     for number, cv in enumerate(cvs, start=1):
         print(f"CV {number}")
