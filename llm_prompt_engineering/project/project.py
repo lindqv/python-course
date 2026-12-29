@@ -5,7 +5,6 @@ from pathlib import Path
 import pandas as pd
 import os
 
-
 MODEL = "llama3.2"
 DATA = Path(__file__).parent # the folder this .py file is in
 PROJECT_DATA_FOLDER_NAME = "project_files"
@@ -73,11 +72,12 @@ def read_file(path: str) -> str:
 def read_csv_file(path: str) -> pd.DataFrame:
     return pd.read_csv(path)
 
-def calculate_score(job: JobAd, label: pd.DataFrame):
+def calculate_score(job: JobAd, label: pd.DataFrame) -> int:
     score = 0
     keys_to_check = ["level", "remote", "must_have"]
     keys_with_lists = ["must_have"]
     job_dictionary = job.model_dump()
+
     for key in keys_to_check:
         if key in label.columns:
             label_value = label[key].item()
@@ -107,6 +107,29 @@ def calculate_maximum(label: pd.DataFrame) -> int:
             maximum += 1
     return maximum
 
+def count_invented_values(job: JobAd, label: pd.DataFrame) -> int:
+    inventions = 0
+    keys_to_check = ["salary", "deadline", "must_have", "nice_to_have"]
+    keys_with_lists = ["must_have", "nice_to_have"]
+    job_dictionary = job.model_dump()
+
+    for key in keys_to_check:
+        if key in label.columns:
+            label_value = label[key].item()
+            if key in keys_with_lists:
+                inventions += count_list(job_dictionary[key], label_value)
+            else:
+                if not label_value and job_dictionary[key]:
+                    inventions += 1
+                    print(label, job_dictionary[key])
+                elif label_value not in job_dictionary[key]:
+                    inventions += 1
+                    print(label, job_dictionary[key])
+    return inventions
+
+def count_list(list: List[str], target: str) -> int:
+    return 0
+
 def main():
     total_score = 0
     maximum_total = 0
@@ -122,11 +145,13 @@ def main():
             job_label = job_labels[job_labels["file"] == job_file_name]
             score = calculate_score(job, job_label)
             maximum = calculate_maximum(job_label)
+            inventions = count_invented_values(job, job_label)
             total_score += score
             maximum_total += maximum
 
             print("Score", score)
             print("Maximum possible score", maximum)
+            print("Inventions", inventions)
         else:
             print("Error: No job was extracted")
     print("Total score for all job ads", total_score)
