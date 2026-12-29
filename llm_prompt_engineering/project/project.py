@@ -80,10 +80,10 @@ def calculate_score(job: JobAd, label: pd.DataFrame) -> int:
 
     for key in keys_to_check:
         if key in label.columns:
-            value = label[key].item()
-            target = job_dictionary[key]
+            value = job_dictionary[key]
+            target = label[key].item()
             if key in keys_with_lists:
-                score += score_list(target, value)
+                score += score_list(value, target)
             else:
                 if value == target:
                     score += 1
@@ -116,10 +116,10 @@ def count_invented_values(job: JobAd, label: pd.DataFrame) -> int:
 
     for key in keys_to_check:
         if key in label.columns:
-            value = label[key].item()
-            target = job_dictionary[key]
+            value = job_dictionary[key]
+            target = label[key].item()
             if key in keys_with_lists:
-                inventions += count_list(target, value)
+                inventions += count_list(value, target)
             else:
                 if value and not target:
                     inventions += 1
