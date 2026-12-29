@@ -80,11 +80,12 @@ def calculate_score(job: JobAd, label: pd.DataFrame) -> int:
 
     for key in keys_to_check:
         if key in label.columns:
-            label_value = label[key].item()
+            value = label[key].item()
+            target = job_dictionary[key]
             if key in keys_with_lists:
-                score += score_list(job_dictionary[key], label_value)
+                score += score_list(target, value)
             else:
-                if job_dictionary[key] == label_value:
+                if value == target:
                     score += 1
     return score
 
