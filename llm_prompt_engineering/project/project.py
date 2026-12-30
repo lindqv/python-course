@@ -65,20 +65,22 @@ def ask(user_prompt: str, system_prompt: str | None = None, temperature: float =
     else:
         return response.message.content
 
-def extract_job(text: str) -> JobAd:
+def extract_job(text: str, temperature: float = 0) -> JobAd:
     prompt = get_prompt("job_ad_prompt.txt", text)
     return ask(
         prompt,
         format=JobAd.model_json_schema(),
-        validator=JobAd.model_validate_json
+        validator=JobAd.model_validate_json,
+        temperature=temperature
         )
 
-def extract_profile(text: str) -> Profile:
+def extract_profile(text: str, temperature: float = 0) -> Profile:
     prompt = get_prompt("profile_prompt.txt", text)
     return ask(
         prompt,
         format=Profile.model_json_schema(), 
-        validator=Profile.model_validate_json
+        validator=Profile.model_validate_json,
+        temperature=temperature
         )
 
 def create_ranking(job_ads: List[JobAd], cv_text: str) -> List[RankedJob]:
@@ -127,13 +129,14 @@ def check_single_skill(skill: str, cv_text: str) -> SkillCheck:
     else:
         return model_check
 
-def skill_check_model(skill_to_check: str, cv_text: str) -> SkillCheck:
+def skill_check_model(skill_to_check: str, cv_text: str, temperature: float = 0) -> SkillCheck:
     text="Skill: " + skill_to_check + "\n" + "CV:" + "\n" + cv_text
     prompt = get_prompt("skill_check_prompt.txt", text)
     return ask(
         prompt,
         format=SkillCheck.model_json_schema(), 
-        validator=SkillCheck.model_validate_json
+        validator=SkillCheck.model_validate_json,
+        temperature=temperature
         )
 
 def skill_check_manual(skill_to_check: str, cv_text: str) -> SkillCheck:
@@ -316,15 +319,15 @@ CV:
 {cv_text}
 """
 
-def write_cover_letter(job_ad: str, cv_text: str, match_results: List[SkillCheck]) -> str:
+def write_cover_letter(job_ad: str, cv_text: str, match_results: List[SkillCheck], temperature: float = 0) -> str:
     user_prompt = get_cover_letter_user_prompt(job_ad, cv_text, match_results)
     system_prompt = get_prompt("cover_letter_system_prompt.txt")
-    return ask(user_prompt, system_prompt)
+    return ask(user_prompt, system_prompt, temperature=temperature)
 
-def check_cover_letter_model(cover_letter: str, cv_text: str) -> str | List[str]:
+def check_cover_letter_model(cover_letter: str, cv_text: str, temperature: float = 0) -> str | List[str]:
     user_prompt = get_checker_user_prompt(cover_letter, cv_text)
     system_prompt = get_prompt("checker_system_prompt.txt")
-    return ask(user_prompt, system_prompt)
+    return ask(user_prompt, system_prompt, temperature=temperature)
 
 def check_cover_letter_manually(cover_letter: str, cv_text: str, job_ad: str) -> str:
     words = cover_letter.split(" ")
