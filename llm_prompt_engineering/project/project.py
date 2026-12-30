@@ -377,20 +377,15 @@ def write_and_check_cover_letter(job_ad_text: str, cv: str, match_results: List[
     
     return letter_with_result
 
-def cover_letters_for_tricky_ads():
+def print_cover_letters_for_tricky_ads(cv: str, match_results: List[SkillCheck]):
     job_ad_directory = f"{PROJECT_DATA_PATH}/job_ads"
-    cv_directory = f"{PROJECT_DATA_PATH}/cvs"
     tricky_job_ads = ["07_atlas_ai_chatbot.txt", "08_orbit_python_junior_es.txt", "09_solace_tech_ninja.txt"]
-    cvs = ["jordan_lee.txt", "sam_rivera.txt"]
 
     for job_file_name in tricky_job_ads:
-        for cv_file_name in cvs:
-            job_ad_text = read_file(f"{job_ad_directory}/{job_file_name}")
-            cv = read_file(f"{cv_directory}/{cv_file_name}")
-            match_results = [SkillCheck(skill="Python", met=True, evidence="Skills: Python")]
-            cover_letter = write_and_check_cover_letter(job_ad_text, cv, match_results)
-            print(cover_letter.get("letter"))
-            print(cover_letter.get("status"))
+        job_ad_text = read_file(f"{job_ad_directory}/{job_file_name}")
+        write_and_check_cover_letter(job_ad_text, cv, match_results)
+        #print(cover_letter.get("letter"))
+        #print(cover_letter.get("status"))
 
 def debugging():
     cv_directory = f"{PROJECT_DATA_PATH}/cvs"
@@ -426,11 +421,13 @@ def main():
         top_job_ad = ranking[0].job
         job_ad_text = find_text_job_ad(top_job_ad, job_ads_text)
         match_results = ranking[0].skills_met
-        cover_letter = write_and_check_cover_letter(job_ad_text, cv, match_results)
+        cover_letter = write_and_check_cover_letter(job_ad_text, cv, match_results, verbose=False)
         cover_letters.append(cover_letter)
 
-    print("Cover letter status:")
+        print_cover_letters_for_tricky_ads(cv, match_results)
+
+    print("Cover letter status, for top ranking ad:")
     for letter in cover_letters:
         print(letter["status"])
 
-cover_letters_for_tricky_ads()
+main()
