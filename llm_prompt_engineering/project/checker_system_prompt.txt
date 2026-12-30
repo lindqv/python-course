@@ -7,5 +7,5 @@ Check that each sentence of a cover letter is supported by the accompanying CV.
 
 ###
 Format:
-A list of every sentence or claim that the policy does NOT support.
+A list of every sentence or claim in the cover letter that the CV does NOT support.
 Respond 'OK' if everything is supported.

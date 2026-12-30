@@ -6,7 +6,7 @@ from pathlib import Path
 import pandas as pd
 import os
 
-MODEL = "llama3.2:1b"
+MODEL = "llama3.2"
 DATA = Path(__file__).parent # the folder this .py file is in
 PROJECT_DATA_FOLDER_NAME = "project_files"
 PROJECT_DATA_PATH = f"{DATA}/{PROJECT_DATA_FOLDER_NAME}"
@@ -326,6 +326,30 @@ def check_cover_letter_model(cover_letter: str, cv_text: str) -> str | List[str]
     system_prompt = get_prompt("checker_system_prompt.txt")
     return ask(user_prompt, system_prompt)
 
+def check_cover_letter_manually(cover_letter: str, cv_text: str, job_ad: str) -> str:
+    words = cover_letter.split(" ")
+    if len(words) > 200:
+        return "Too long"
+    for word in words:
+        if word.isnumeric():
+            print("Numeric:", word)
+            if word not in cv_text or word not in job_ad:
+                return f"{word} did not occur in cv or ad"
+
+    return "OK"
+
+def check_cover_letter(cover_letter: str, cv_text: str, job_ad: str):
+    model_result = check_cover_letter_model(cover_letter, cv_text)
+    manual_result = check_cover_letter_manually(cover_letter, cv_text, job_ad)
+
+    if model_result == "OK" and manual_result == "OK":
+        return "OK"
+    else:
+        reject_reasons = []
+        for result in [model_result, manual_result]:
+            if result != "OK":
+                reject_reasons.append(result)
+        return reject_reasons
 
 def main():
     job_labels = read_csv_file(f"{PROJECT_DATA_PATH}/job_labels.csv")
@@ -349,8 +373,13 @@ def main():
         match_results = ranking[0].skills_met
         cover_letter = write_cover_letter(job_ad_text, cv, match_results)
         check_result = check_cover_letter_model(cover_letter, cv)
+        manual_result = check_cover_letter_manually(cover_letter, cv, job_ad_text)
         print(cover_letter)
-        print(check_result)
+        print("Model result", check_result)
+        print("Manual result", manual_result)
+
+        check_both_result = check_cover_letter(cover_letter, cv, job_ad_text)
+        print("Result from both", check_both_result)
     
 
 main()
