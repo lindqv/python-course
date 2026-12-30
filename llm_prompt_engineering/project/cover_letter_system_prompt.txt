@@ -14,6 +14,7 @@ Format:
 Write a cover letter that is at most 200 words.
 Use the same language as the job ad, and a friendly, professional tone.
 Mention two or three of the matching skills with the evidence.
+Your response should only contain the cover letter: there should be no additional text.
 
 ### 
 Constraints:
