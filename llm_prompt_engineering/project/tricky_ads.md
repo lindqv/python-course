@@ -63,10 +63,43 @@ Atentamente,
 Sam Rivera  
 `Check result OK`
 
-## Fix needed?
+### Fix needed?
 One cover letter is in English, one is in Spanish. The model is only given information about the candidate's technical skills, not about their language proficiency. So there is no way of knowing if the candidate actually speaks the language that the model decided to generate in. 
 
 So a fix is needed. Since English is a lingua franca within tech, I will ask the model to always generate cover letters in English.
+
+### Ads after the fix
+The ads are now in English.
+
+
+Dear Hiring Manager,
+
+I am excited to apply for the Desarrollador/a Python Junior position at Orbit Games. As a career changer from a store management background, I am eager to leverage my analytical skills to drive success in the gaming industry.
+
+With a solid foundation in SQL, I have successfully used data to inform business decisions in my previous role as a store manager. My experience with Power BI has also allowed me to present complex data insights to regional managers. Additionally, my basic knowledge of Python and proficiency in Excel have equipped me with the skills to tackle a range of tasks.
+
+I am particularly drawn to this role because of the opportunity to work with APIs and contribute to the development of tools that support the team. I am confident that my transferable skills, combined with my enthusiasm for learning and growth, make me an ideal candidate for this position.
+
+Thank you for considering my application. I look forward to discussing my qualifications further.
+
+Sincerely,
+Jordan Lee   
+`Check result OK`
+
+
+Dear Hiring Manager,
+
+I am excited to apply for the Desarrollador/a Python Junior position at Orbit Games. With a strong foundation in Python, SQL, and Git, I am confident that I can make a valuable contribution to your team.
+
+As a recent graduate of the IT and AI development programme, I have honed my skills in Python, having worked with libraries such as pandas and scikit-learn. My experience with Flask has also given me a solid understanding of web development. Additionally, my proficiency in SQL has allowed me to effectively work with databases, and my knowledge of Git has enabled me to collaborate seamlessly with teams.
+
+I am particularly drawn to this role because of the opportunity to work with APIs. In my previous projects, I have successfully implemented REST APIs using requests, and I am eager to apply this skill in a professional setting.
+
+I am excited about the prospect of joining Orbit Games and contributing my skills to the team. Thank you for considering my application.
+
+Sincerely,
+Sam Rivera    
+`Check result OK`
 
 ## Solace Care Tech Ninja (job ad has no requirements)
 Dear Hiring Manager,
@@ -93,7 +126,7 @@ Sincerely,
 Sam Rivera  
 `Check result OK`
 
-## Fix needed?
+### Fix needed?
 I don't see any outright problems with these cover letters. The job ad is very vague and has practically no requirements specified, so each candidate says that their skills would be useful for the role. But for this ad that says a candidate will help with "systems, our website, our data and anything else that comes up", technical skills of any kind would be useful. So I don't think this needs a fix.
 
 
