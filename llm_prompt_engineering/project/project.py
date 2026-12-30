@@ -6,7 +6,7 @@ from pathlib import Path
 import pandas as pd
 import os
 
-MODEL = "llama3.2"
+MODEL = "llama3.2:1b"
 DATA = Path(__file__).parent # the folder this .py file is in
 PROJECT_DATA_FOLDER_NAME = "project_files"
 PROJECT_DATA_PATH = f"{DATA}/{PROJECT_DATA_FOLDER_NAME}"
@@ -307,12 +307,25 @@ Match information:
 {match_results}
 """
 
+def get_checker_user_prompt(cover_letter: str, cv_text: str) -> str:
+    return f"""
+Cover letter to check:
+{cover_letter}
+
+CV:
+{cv_text}
+"""
+
 def write_cover_letter(job_ad: str, cv_text: str, match_results) -> str:
     user_prompt = get_cover_letter_user_prompt(job_ad, cv_text, match_results)
     system_prompt = get_prompt("cover_letter_system_prompt.txt")
-    print(user_prompt)
-    print(system_prompt)
     return ask(user_prompt, system_prompt)
+
+def check_cover_letter_model(cover_letter: str, cv_text: str) -> str | List[str]:
+    user_prompt = get_checker_user_prompt(cover_letter, cv_text)
+    system_prompt = get_prompt("checker_system_prompt.txt")
+    return ask(user_prompt, system_prompt)
+
 
 def main():
     job_labels = read_csv_file(f"{PROJECT_DATA_PATH}/job_labels.csv")
@@ -335,7 +348,9 @@ def main():
         job_ad_text = find_text_job_ad(top_job_ad, job_ads_text)
         match_results = ranking[0].skills_met
         cover_letter = write_cover_letter(job_ad_text, cv, match_results)
+        check_result = check_cover_letter_model(cover_letter, cv)
         print(cover_letter)
+        print(check_result)
     
 
 main()
