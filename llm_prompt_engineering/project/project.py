@@ -316,7 +316,7 @@ CV:
 {cv_text}
 """
 
-def write_cover_letter(job_ad: str, cv_text: str, match_results) -> str:
+def write_cover_letter(job_ad: str, cv_text: str, match_results: List[SkillCheck]) -> str:
     user_prompt = get_cover_letter_user_prompt(job_ad, cv_text, match_results)
     system_prompt = get_prompt("cover_letter_system_prompt.txt")
     return ask(user_prompt, system_prompt)
@@ -355,6 +355,40 @@ def check_cover_letter(cover_letter: str, cv_text: str, job_ad: str):
                 reject_reasons.append(result)
         return reject_reasons
 
+def write_and_check_cover_letter(job_ad_text: str, cv: str, match_results: List[SkillCheck], verbose=True):
+    letter_with_result = {}
+    cover_letter = write_cover_letter(job_ad_text, cv, match_results)
+    letter_with_result["letter"] = cover_letter
+    check_result = check_cover_letter(cover_letter, cv, job_ad_text)
+
+    if verbose:
+        print(cover_letter)
+        print("Check result", check_result)
+    
+    if check_result == "OK":
+        cover_letter["status"] = "OK"
+    else:
+        cover_letter = write_cover_letter(job_ad_text, cv, match_results)
+        letter_with_result["letter"] = cover_letter
+        check_result = check_cover_letter(cover_letter, cv, job_ad_text)
+        
+        if check_result == "OK":
+            cover_letter["status"] = "OK"
+        else:
+            cover_letter["status"] = "needs a human"
+
+        if verbose:
+            print("Retried for cover letter, status result:", cover_letter["status"])
+    
+    return letter_with_result
+
+def cover_letters_for_tricky_ads(cv, match_results):
+    tricky_ads = ["07_atlas_ai_chatbot.txt", "08_orbit_python_junior_es.txt", "09_solace_tech_ninja.txt"]
+    cvs = ["jordan_lee.txt", "sam_rivera.txt"]
+    for ad_file_name in tricky_ads:
+        for cv_file_name in cvs:
+            write_and_check_cover_letter()
+
 def main():
     job_labels = read_csv_file(f"{PROJECT_DATA_PATH}/job_labels.csv")
     job_ad_directory = f"{PROJECT_DATA_PATH}/job_ads"
@@ -367,7 +401,7 @@ def main():
     profiles = extract_all_profiles(cvs)
 
     print_profiles(profiles)
-    cover_letters = dict()
+    cover_letters = []
     for number, cv in enumerate(cvs, start=1):
         print(f"CV {number}")
         ranking = create_ranking(job_ads, cv)
@@ -376,32 +410,12 @@ def main():
         top_job_ad = ranking[0].job
         job_ad_text = find_text_job_ad(top_job_ad, job_ads_text)
         match_results = ranking[0].skills_met
-        cover_letter = write_cover_letter(job_ad_text, cv, match_results)
-        cover_letters["letter"] = cover_letter
+        cover_letter = write_and_check_cover_letter(job_ad_text, cv, match_results)
+        cover_letters.append(cover_letter)
 
-        check_result = check_cover_letter_model(cover_letter, cv)
-        manual_result = check_cover_letter_manually(cover_letter, cv, job_ad_text)
-        print(cover_letter)
-        print("Model result", check_result)
-        print("Manual result", manual_result)
-        check_both_result = check_cover_letter(cover_letter, cv, job_ad_text)
-        print("Result from both", check_both_result)
-
-        if check_both_result == "OK":
-            cover_letter["status"] = "OK"
-        else:
-            print("Retry for cover letter")
-            cover_letter = write_cover_letter(job_ad_text, cv, match_results)
-            cover_letters["letter"] = cover_letter
-            check_both_result = check_cover_letter(cover_letter, cv, job_ad_text)
-            if check_both_result == "OK":
-                cover_letter["status"] = "OK"
-            else:
-                cover_letter["status"] = "needs a human"
-
-        print("Cover letter status:")
-        for letter in cover_letters:
-            print(letter["status"])
+    print("Cover letter status:")
+    for letter in cover_letters:
+        print(letter["status"])
 
 
     
