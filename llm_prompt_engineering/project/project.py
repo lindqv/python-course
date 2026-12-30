@@ -366,19 +366,19 @@ def write_and_check_cover_letter(job_ad_text: str, cv: str, match_results: List[
         print("Check result", check_result)
     
     if check_result == "OK":
-        cover_letter["status"] = "OK"
+        letter_with_result["status"] = "OK"
     else:
         cover_letter = write_cover_letter(job_ad_text, cv, match_results)
         letter_with_result["letter"] = cover_letter
         check_result = check_cover_letter(cover_letter, cv, job_ad_text)
         
         if check_result == "OK":
-            cover_letter["status"] = "OK"
+            letter_with_result["status"] = "OK"
         else:
-            cover_letter["status"] = "needs a human"
+            letter_with_result["status"] = "needs a human"
 
         if verbose:
-            print("Retried for cover letter, status result:", cover_letter["status"])
+            print("Retried for cover letter, status result:", letter_with_result["status"])
     
     return letter_with_result
 
