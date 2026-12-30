@@ -339,7 +339,12 @@ def check_cover_letter_manually(cover_letter: str, cv_text: str, job_ad: str) ->
         return "Too long"
     for word in words:
         if word.isnumeric():
-            if word not in cv_text or word not in job_ad:
+            if word not in cv_text:
+                print(f"Debug: {word} did not occur in cv")
+            if word not in job_ad:
+                print(f"Debug: {word} did not occur in job_ad")
+            if word not in cv_text and word not in job_ad:
+                print(f"Debug: {word} did not occur in job_ad or cv")
                 return f"{word} did not occur in cv or ad"
 
     return "OK"
@@ -414,12 +419,11 @@ def write_cover_letter_sample():
 
     for cv in cvs:
         match_results = [match(job_ad, cv)]
-        cover_letter = write_and_check_cover_letter(job_ad_text, cv, match_results, verbose=True, 
-                                            writing_temperature=COVER_LETTER_WRITING_TEMPERATURE, 
-                                            checking_temperature=COVER_LETTER_CHECKING_TEMPERATURE)
+        write_and_check_cover_letter(job_ad_text, cv, match_results, verbose=True, 
+                                     writing_temperature=COVER_LETTER_WRITING_TEMPERATURE, 
+                                     checking_temperature=COVER_LETTER_CHECKING_TEMPERATURE)
         
         print("Cover letter with temperature", COVER_LETTER_WRITING_TEMPERATURE)
-        print(cover_letter)
 
 
 def main():
@@ -451,4 +455,5 @@ def main():
 
         print_cover_letters_for_tricky_ads(cv, match_results)
 
-write_cover_letter_sample()
+#write_cover_letter_sample()
+check_cover_letter_manually(cover_letter="cover letter 3", cv_text="test", job_ad="hi 3 4")
