@@ -333,6 +333,10 @@ def check_cover_letter_manually(cover_letter: str, cv_text: str, job_ad: str) ->
     for word in words:
         if word.isnumeric():
             print("Numeric:", word)
+            if word not in cv_text:
+                print(f"Debug: {word} did not occur in cv")
+            if word not in job_ad:
+                print(f"Debug: {word} did not occur in job ad")
             if word not in cv_text or word not in job_ad:
                 return f"{word} did not occur in cv or ad"
 
@@ -363,6 +367,7 @@ def main():
     profiles = extract_all_profiles(cvs)
 
     print_profiles(profiles)
+    cover_letters = dict()
     for number, cv in enumerate(cvs, start=1):
         print(f"CV {number}")
         ranking = create_ranking(job_ads, cv)
@@ -372,14 +377,33 @@ def main():
         job_ad_text = find_text_job_ad(top_job_ad, job_ads_text)
         match_results = ranking[0].skills_met
         cover_letter = write_cover_letter(job_ad_text, cv, match_results)
+        cover_letters["letter"] = cover_letter
+
         check_result = check_cover_letter_model(cover_letter, cv)
         manual_result = check_cover_letter_manually(cover_letter, cv, job_ad_text)
         print(cover_letter)
         print("Model result", check_result)
         print("Manual result", manual_result)
-
         check_both_result = check_cover_letter(cover_letter, cv, job_ad_text)
         print("Result from both", check_both_result)
+
+        if check_both_result == "OK":
+            cover_letter["status"] = "OK"
+        else:
+            print("Retry for cover letter")
+            cover_letter = write_cover_letter(job_ad_text, cv, match_results)
+            cover_letters["letter"] = cover_letter
+            check_both_result = check_cover_letter(cover_letter, cv, job_ad_text)
+            if check_both_result == "OK":
+                cover_letter["status"] = "OK"
+            else:
+                cover_letter["status"] = "needs a human"
+
+        print("Cover letter status:")
+        for letter in cover_letters:
+            print(letter["status"])
+
+
     
 
 main()
