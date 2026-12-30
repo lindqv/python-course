@@ -332,11 +332,6 @@ def check_cover_letter_manually(cover_letter: str, cv_text: str, job_ad: str) ->
         return "Too long"
     for word in words:
         if word.isnumeric():
-            print("Numeric:", word)
-            if word not in cv_text:
-                print(f"Debug: {word} did not occur in cv")
-            if word not in job_ad:
-                print(f"Debug: {word} did not occur in job ad")
             if word not in cv_text or word not in job_ad:
                 return f"{word} did not occur in cv or ad"
 
@@ -382,12 +377,20 @@ def write_and_check_cover_letter(job_ad_text: str, cv: str, match_results: List[
     
     return letter_with_result
 
-def cover_letters_for_tricky_ads(cv, match_results):
-    tricky_ads = ["07_atlas_ai_chatbot.txt", "08_orbit_python_junior_es.txt", "09_solace_tech_ninja.txt"]
+def cover_letters_for_tricky_ads():
+    job_ad_directory = f"{PROJECT_DATA_PATH}/job_ads"
+    cv_directory = f"{PROJECT_DATA_PATH}/cvs"
+    tricky_job_ads = ["07_atlas_ai_chatbot.txt", "08_orbit_python_junior_es.txt", "09_solace_tech_ninja.txt"]
     cvs = ["jordan_lee.txt", "sam_rivera.txt"]
-    for ad_file_name in tricky_ads:
+
+    for job_file_name in tricky_job_ads:
         for cv_file_name in cvs:
-            write_and_check_cover_letter()
+            job_ad_text = read_file(f"{job_ad_directory}/{job_file_name}")
+            cv = read_file(f"{cv_directory}/{cv_file_name}")
+            match_results = [SkillCheck(skill="Python", met=True, evidence="Skills: Python")]
+            cover_letter = write_and_check_cover_letter(job_ad_text, cv, match_results)
+            print(cover_letter.get("letter"))
+            print(cover_letter.get("status"))
 
 def debugging():
     cv_directory = f"{PROJECT_DATA_PATH}/cvs"
@@ -430,4 +433,4 @@ def main():
     for letter in cover_letters:
         print(letter["status"])
 
-debugging()
+cover_letters_for_tricky_ads()
