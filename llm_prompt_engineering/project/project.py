@@ -144,8 +144,11 @@ def skill_check_manual(skill_to_check: str, cv_text: str) -> SkillCheck:
 
     return SkillCheck(skill=skill_to_check, met=False, evidence="")
 
-def get_prompt(file_path: str, text: str) -> str:
-    return read_file(file_path) + "\n" + text
+def get_prompt(file_path: str, text: str | None = None) -> str:
+    if not text:
+        return read_file(file_path)
+    else:
+        return read_file(file_path) + "\n" + text
 
 def read_file(path: str) -> str:
     with open(path, mode="r", encoding="utf-8") as file:
@@ -225,13 +228,26 @@ def get_cvs(cv_directory_path: str) -> List[str]:
         cvs.append(read_file(f"{cv_directory_path}/{cv_file_name}"))
     return cvs
 
-def extract_all_job_ads(job_ad_directory: str, job_labels: pd.DataFrame, verbose=True) -> List[JobAd]:
+def get_job_ads_text(job_ad_directory: str) -> List[str]:
+    job_ads = []
+    for job_file_name in os.listdir(job_ad_directory):
+        file_content = read_file(f"{job_ad_directory}/{job_file_name}")
+        job_ads.append(file_content)
+    return job_ads
+
+def get_job_ad_filenames(job_ad_directory: str) -> List[str]:
+    file_names = []
+    for job_file_name in os.listdir(job_ad_directory):
+        file_names.append(job_file_name)
+    return file_names
+
+def extract_all_job_ads(job_ad_directory: str, filenames: List[str], job_labels: pd.DataFrame, verbose=True) -> List[JobAd]:
     job_ads = []
     total_score = 0
     total_maximum = 0
     total_inventions = 0
 
-    for job_file_name in os.listdir(job_ad_directory):
+    for job_file_name in filenames:
         file_content = read_file(f"{job_ad_directory}/{job_file_name}")
         job = extract_job(file_content)
         if job:
@@ -273,7 +289,13 @@ def print_profiles(profiles: List[Profile]):
     for profile in profiles:
         print(profile)
 
-def get_cover_letter_user_prompt(job_ad: str, cv_text: str, match_results):
+def find_text_job_ad(job_ad: JobAd, text_job_ads: List[str]) -> str:
+    for text in text_job_ads:
+        if job_ad.company in text and job_ad.title in text:
+            return text
+    return ""
+
+def get_cover_letter_user_prompt(job_ad: str, cv_text: str, match_results: List[SkillCheck]) -> str:
     return f"""
 Job ad:
 {job_ad}
@@ -285,8 +307,12 @@ Match information:
 {match_results}
 """
 
-def write_cover_letter(job_ad: str, cv_text: str, match_results):
-    print(get_cover_letter_user_prompt(job_ad, cv_text, match_results))
+def write_cover_letter(job_ad: str, cv_text: str, match_results) -> str:
+    user_prompt = get_cover_letter_user_prompt(job_ad, cv_text, match_results)
+    system_prompt = get_prompt("cover_letter_system_prompt.txt")
+    print(user_prompt)
+    print(system_prompt)
+    return ask(user_prompt, system_prompt)
 
 def main():
     job_labels = read_csv_file(f"{PROJECT_DATA_PATH}/job_labels.csv")
@@ -294,7 +320,9 @@ def main():
     cv_directory = f"{PROJECT_DATA_PATH}/cvs"
 
     cvs = get_cvs(cv_directory)
-    job_ads = extract_all_job_ads(job_ad_directory, job_labels, verbose=False)
+    job_ads_text = get_job_ads_text(job_ad_directory)
+    job_ad_filenames = get_job_ad_filenames(job_ad_directory)
+    job_ads = extract_all_job_ads(job_ad_directory, job_ad_filenames, job_labels, verbose=False)
     profiles = extract_all_profiles(cvs)
 
     print_profiles(profiles)
@@ -304,8 +332,10 @@ def main():
         print_top_jobs(ranking)
 
         top_job_ad = ranking[0].job
+        job_ad_text = find_text_job_ad(top_job_ad, job_ads_text)
         match_results = ranking[0].skills_met
-        write_cover_letter(top_job_ad, cv, match_results)
+        cover_letter = write_cover_letter(job_ad_text, cv, match_results)
+        print(cover_letter)
     
 
 main()
