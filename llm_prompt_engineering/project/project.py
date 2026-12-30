@@ -43,13 +43,12 @@ class RankedJob(BaseModel):
     skills_met: List[SkillCheck]
     score: float
 
-def ask(text: str, prompt_file_path: str, system: str | None = None, temperature: float = 0, 
+def ask(user_prompt: str, system_prompt: str | None = None, temperature: float = 0, 
         format: Dict[str, Any] | None = None, validator: Callable | None = None):
-    prompt = get_prompt(prompt_file_path, text)
     messages = []
-    if system:
-        messages.append({"role": "system", "content": system})
-    messages.append({"role": "user", "content": prompt})
+    if system_prompt:
+        messages.append({"role": "system", "content": system_prompt})
+    messages.append({"role": "user", "content": user_prompt})
     response = ollama.chat(model=MODEL, 
                            messages=messages, 
                            options={"temperature": temperature},
@@ -67,17 +66,17 @@ def ask(text: str, prompt_file_path: str, system: str | None = None, temperature
         return response.message.content
 
 def extract_job(text: str) -> JobAd:
+    prompt = get_prompt("job_ad_prompt.txt", text)
     return ask(
-        text, 
-        prompt_file_path="job_ad_prompt.txt", 
+        prompt,
         format=JobAd.model_json_schema(),
         validator=JobAd.model_validate_json
         )
 
 def extract_profile(text: str) -> Profile:
+    prompt = get_prompt("profile_prompt.txt", text)
     return ask(
-        text, 
-        prompt_file_path="profile_prompt.txt", 
+        prompt,
         format=Profile.model_json_schema(), 
         validator=Profile.model_validate_json
         )
@@ -129,9 +128,10 @@ def check_single_skill(skill: str, cv_text: str) -> SkillCheck:
         return model_check
 
 def skill_check_model(skill_to_check: str, cv_text: str) -> SkillCheck:
+    text="Skill: " + skill_to_check + "\n" + "CV:" + "\n" + cv_text
+    prompt = get_prompt("skill_check_prompt.txt", text)
     return ask(
-        text="Skill: " + skill_to_check + "\n" + "CV:" + "\n" + cv_text, 
-        prompt_file_path="skill_check_prompt.txt", 
+        prompt,
         format=SkillCheck.model_json_schema(), 
         validator=SkillCheck.model_validate_json
         )
@@ -273,11 +273,20 @@ def print_profiles(profiles: List[Profile]):
     for profile in profiles:
         print(profile)
 
-def rank_cvs(cvs: List[str], job_ads: List[JobAd]):
-    for number, cv in enumerate(cvs, start=1):
-        print(f"CV {number}")
-        ranking = create_ranking(job_ads, cv)
-        print_top_jobs(ranking)
+def get_cover_letter_user_prompt(job_ad: str, cv_text: str, match_results):
+    return f"""
+Job ad:
+{job_ad}
+
+CV:
+{cv_text}
+
+Match information:
+{match_results}
+"""
+
+def write_cover_letter(job_ad: str, cv_text: str, match_results):
+    print(get_cover_letter_user_prompt(job_ad, cv_text, match_results))
 
 def main():
     job_labels = read_csv_file(f"{PROJECT_DATA_PATH}/job_labels.csv")
@@ -289,7 +298,14 @@ def main():
     profiles = extract_all_profiles(cvs)
 
     print_profiles(profiles)
-    rank_cvs(cvs, job_ads)
+    for number, cv in enumerate(cvs, start=1):
+        print(f"CV {number}")
+        ranking = create_ranking(job_ads, cv)
+        print_top_jobs(ranking)
+
+        top_job_ad = ranking[0].job
+        match_results = ranking[0].skills_met
+        write_cover_letter(top_job_ad, cv, match_results)
     
 
 main()
