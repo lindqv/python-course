@@ -1,5 +1,6 @@
 from pydantic import BaseModel, ValidationError
 from typing import Literal, List, Optional, Dict, Any
+from collections.abc import Callable
 import ollama
 from pathlib import Path
 import pandas as pd
@@ -42,7 +43,8 @@ class RankedJob(BaseModel):
     skills_met: List[SkillCheck]
     score: float
 
-def ask(text: str, prompt_file_path: str, system: str | None = None, temperature: float = 0, format: Dict[str, Any] | None = None, validator=None):
+def ask(text: str, prompt_file_path: str, system: str | None = None, temperature: float = 0, 
+        format: Dict[str, Any] | None = None, validator: Callable | None = None):
     prompt = get_prompt(prompt_file_path, text)
     messages = []
     if system:
@@ -65,20 +67,12 @@ def ask(text: str, prompt_file_path: str, system: str | None = None, temperature
         return response.message.content
 
 def extract_job(text: str) -> JobAd:
-    prompt = get_prompt("job_ad_prompt.txt", text)
-    response = ollama.chat(model=MODEL, 
-                           messages=[{"role": "user", "content": prompt}],
-                           format=JobAd.model_json_schema(),
-                           options={"temperature": 0}
-                           )
-    
-    for attempt in range(2):
-        try:
-            job_ad = JobAd.model_validate_json(response.message.content)
-            return job_ad
-        except ValidationError:
-            if attempt == 1:
-                return None
+    return ask(
+        text, 
+        prompt_file_path="job_ad_prompt.txt", 
+        format=JobAd.model_json_schema(),
+        validator=JobAd.model_validate_json
+        )
 
 def extract_profile(text: str) -> Profile:
     return ask(
@@ -300,8 +294,10 @@ def main():
     cv_directory = f"{PROJECT_DATA_PATH}/cvs"
 
     cvs = get_cvs(cv_directory)
-    #job_ads = extract_all_job_ads(job_ad_directory, job_labels, verbose=False)
+    job_ads = extract_all_job_ads(job_ad_directory, job_labels, verbose=True)
     profiles = extract_all_profiles(cvs)
+
+    print(job_ads)
 
     print_profiles(profiles)
     #rank_cvs(cvs, job_ads)
