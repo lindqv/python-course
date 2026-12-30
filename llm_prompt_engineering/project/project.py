@@ -244,7 +244,8 @@ def get_job_ad_filenames(job_ad_directory: str) -> List[str]:
         file_names.append(job_file_name)
     return file_names
 
-def extract_all_job_ads(job_ad_directory: str, filenames: List[str], job_labels: pd.DataFrame, verbose=True) -> List[JobAd]:
+def extract_all_job_ads(job_ad_directory: str, filenames: List[str], job_labels: pd.DataFrame, 
+                        temperature: float = 0, verbose=True) -> List[JobAd]:
     job_ads = []
     total_score = 0
     total_maximum = 0
@@ -252,7 +253,7 @@ def extract_all_job_ads(job_ad_directory: str, filenames: List[str], job_labels:
 
     for job_file_name in filenames:
         file_content = read_file(f"{job_ad_directory}/{job_file_name}")
-        job = extract_job(file_content)
+        job = extract_job(file_content, temperature=temperature)
         if job:
             job_ads.append(job)
             job_label = job_labels[job_labels["file"] == job_file_name]
@@ -277,10 +278,10 @@ def extract_all_job_ads(job_ad_directory: str, filenames: List[str], job_labels:
 
     return job_ads
 
-def extract_all_profiles(cvs: List[str]) -> List[Profile]:
+def extract_all_profiles(cvs: List[str], temperature: float = 0) -> List[Profile]:
     profiles = []
     for cv in cvs:
-        profile = extract_profile(cv)
+        profile = extract_profile(cv, temperature=temperature)
         if profile:
             profiles.append(profile)
         else:
@@ -340,8 +341,8 @@ def check_cover_letter_manually(cover_letter: str, cv_text: str, job_ad: str) ->
 
     return "OK"
 
-def check_cover_letter(cover_letter: str, cv_text: str, job_ad: str):
-    model_result = check_cover_letter_model(cover_letter, cv_text)
+def check_cover_letter(cover_letter: str, cv_text: str, job_ad: str, temperature: float = 0):
+    model_result = check_cover_letter_model(cover_letter, cv_text, temperature=temperature)
     manual_result = check_cover_letter_manually(cover_letter, cv_text, job_ad)
 
     if model_result == "OK" and manual_result == "OK":
@@ -353,11 +354,12 @@ def check_cover_letter(cover_letter: str, cv_text: str, job_ad: str):
                 reject_reasons.append(result)
         return reject_reasons
 
-def write_and_check_cover_letter(job_ad_text: str, cv: str, match_results: List[SkillCheck], verbose=True):
+def write_and_check_cover_letter(job_ad_text: str, cv: str, match_results: List[SkillCheck], 
+                                 temperature: float = 0, verbose=True):
     letter_with_result = {}
-    cover_letter = write_cover_letter(job_ad_text, cv, match_results)
+    cover_letter = write_cover_letter(job_ad_text, cv, match_results, temperature=temperature)
     letter_with_result["letter"] = cover_letter
-    check_result = check_cover_letter(cover_letter, cv, job_ad_text)
+    check_result = check_cover_letter(cover_letter, cv, job_ad_text, temperature=temperature)
 
     if verbose:
         print(cover_letter)
@@ -366,7 +368,7 @@ def write_and_check_cover_letter(job_ad_text: str, cv: str, match_results: List[
     if check_result == "OK":
         letter_with_result["status"] = "OK"
     else:
-        cover_letter = write_cover_letter(job_ad_text, cv, match_results)
+        cover_letter = write_cover_letter(job_ad_text, cv, match_results, temperature=temperature)
         letter_with_result["letter"] = cover_letter
         check_result = check_cover_letter(cover_letter, cv, job_ad_text)
         
@@ -387,8 +389,6 @@ def print_cover_letters_for_tricky_ads(cv: str, match_results: List[SkillCheck])
     for job_file_name in tricky_job_ads:
         job_ad_text = read_file(f"{job_ad_directory}/{job_file_name}")
         write_and_check_cover_letter(job_ad_text, cv, match_results)
-        #print(cover_letter.get("letter"))
-        #print(cover_letter.get("status"))
 
 def debugging():
     cv_directory = f"{PROJECT_DATA_PATH}/cvs"
