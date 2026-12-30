@@ -10,6 +10,9 @@ MODEL = "llama3.2"
 DATA = Path(__file__).parent # the folder this .py file is in
 PROJECT_DATA_FOLDER_NAME = "project_files"
 PROJECT_DATA_PATH = f"{DATA}/{PROJECT_DATA_FOLDER_NAME}"
+EXTRACTION_TEMPERATURE = 0
+COVER_LETTER_WRITING_TEMPERATURE = 0
+COVER_LETTER_CHECKING_TEMPERATURE = 0
 
 class JobAd(BaseModel):
     title: str
@@ -355,11 +358,11 @@ def check_cover_letter(cover_letter: str, cv_text: str, job_ad: str, temperature
         return reject_reasons
 
 def write_and_check_cover_letter(job_ad_text: str, cv: str, match_results: List[SkillCheck], 
-                                 temperature: float = 0, verbose=True):
+                                 writing_temperature: float = 0, checking_temperature: float = 0, verbose=True):
     letter_with_result = {}
-    cover_letter = write_cover_letter(job_ad_text, cv, match_results, temperature=temperature)
+    cover_letter = write_cover_letter(job_ad_text, cv, match_results, temperature=writing_temperature)
     letter_with_result["letter"] = cover_letter
-    check_result = check_cover_letter(cover_letter, cv, job_ad_text, temperature=temperature)
+    check_result = check_cover_letter(cover_letter, cv, job_ad_text, temperature=checking_temperature)
 
     if verbose:
         print(cover_letter)
@@ -368,7 +371,7 @@ def write_and_check_cover_letter(job_ad_text: str, cv: str, match_results: List[
     if check_result == "OK":
         letter_with_result["status"] = "OK"
     else:
-        cover_letter = write_cover_letter(job_ad_text, cv, match_results, temperature=temperature)
+        cover_letter = write_cover_letter(job_ad_text, cv, match_results, temperature=writing_temperature)
         letter_with_result["letter"] = cover_letter
         check_result = check_cover_letter(cover_letter, cv, job_ad_text)
         
