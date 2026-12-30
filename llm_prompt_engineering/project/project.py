@@ -389,6 +389,19 @@ def cover_letters_for_tricky_ads(cv, match_results):
         for cv_file_name in cvs:
             write_and_check_cover_letter()
 
+def debugging():
+    cv_directory = f"{PROJECT_DATA_PATH}/cvs"
+    job_ad_directory = f"{PROJECT_DATA_PATH}/job_ads"
+    cvs = get_cvs(cv_directory)
+    job_file_name = "01_greenleaf_junior_python.txt"
+    job_ad_text = read_file(f"{job_ad_directory}/{job_file_name}")
+    match_results = [SkillCheck(skill="Python", met=True, evidence="Skills: Python")]
+
+    for cv in cvs:
+        cover_letter = write_and_check_cover_letter(job_ad_text, cv, match_results)
+        print(cover_letter)
+
+
 def main():
     job_labels = read_csv_file(f"{PROJECT_DATA_PATH}/job_labels.csv")
     job_ad_directory = f"{PROJECT_DATA_PATH}/job_ads"
@@ -417,7 +430,4 @@ def main():
     for letter in cover_letters:
         print(letter["status"])
 
-
-    
-
-main()
+debugging()
