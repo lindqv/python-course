@@ -12,7 +12,9 @@ To write a cover letter you will be provided with a CV, a job ad, and informatio
 ###
 Format:
 Write a cover letter that is at most 200 words.
-Use the same language as the job ad, and a friendly, professional tone.
+Write in a manner that is similar to the job ad.
+Use a friendly, professional tone.
+The language of the cover letter should be English.
 Mention two or three of the matching skills with the evidence.
 Your response should only contain the cover letter: there should be no additional text.
 
