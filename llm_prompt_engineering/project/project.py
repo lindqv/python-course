@@ -1,5 +1,5 @@
 from pydantic import BaseModel, ValidationError
-from typing import Literal, List, Optional
+from typing import Literal, List, Optional, Dict, Any
 import ollama
 from pathlib import Path
 import pandas as pd
@@ -42,6 +42,28 @@ class RankedJob(BaseModel):
     skills_met: List[SkillCheck]
     score: float
 
+def ask(text: str, prompt_file_path: str, system: str | None = None, temperature: float = 0, format: Dict[str, Any] | None = None, validator=None):
+    prompt = get_prompt(prompt_file_path, text)
+    messages = []
+    if system:
+        messages.append({"role": "system", "content": system})
+    messages.append({"role": "user", "content": prompt})
+    response = ollama.chat(model=MODEL, 
+                           messages=messages, 
+                           options={"temperature": temperature},
+                           format=format
+                           )
+    if validator:
+        for attempt in range(2):
+            try:
+                result = validator(response.message.content)
+                return result
+            except ValidationError:
+                if attempt == 1:
+                    return None
+    else:
+        return response.message.content
+
 def extract_job(text: str) -> JobAd:
     prompt = get_prompt("job_ad_prompt.txt", text)
     response = ollama.chat(model=MODEL, 
@@ -59,20 +81,12 @@ def extract_job(text: str) -> JobAd:
                 return None
 
 def extract_profile(text: str) -> Profile:
-    prompt = get_prompt("profile_prompt.txt", text)
-    response = ollama.chat(model=MODEL, 
-                           messages=[{"role": "user", "content": prompt}],
-                           format=Profile.model_json_schema(),
-                           options={"temperature": 0}
-                           )
-    
-    for attempt in range(2):
-        try:
-            profile = Profile.model_validate_json(response.message.content)
-            return profile
-        except ValidationError:
-            if attempt == 1:
-                return None
+    return ask(
+        text, 
+        prompt_file_path="profile_prompt.txt", 
+        format=Profile.model_json_schema(), 
+        validator=Profile.model_validate_json
+        )
 
 def create_ranking(job_ads: List[JobAd], cv_text: str) -> List[RankedJob]:
     scores = []
@@ -286,11 +300,11 @@ def main():
     cv_directory = f"{PROJECT_DATA_PATH}/cvs"
 
     cvs = get_cvs(cv_directory)
-    job_ads = extract_all_job_ads(job_ad_directory, job_labels, verbose=False)
+    #job_ads = extract_all_job_ads(job_ad_directory, job_labels, verbose=False)
     profiles = extract_all_profiles(cvs)
 
     print_profiles(profiles)
-    rank_cvs(cvs, job_ads)
+    #rank_cvs(cvs, job_ads)
     
 
 main()
