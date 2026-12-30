@@ -129,21 +129,12 @@ def check_single_skill(skill: str, cv_text: str) -> SkillCheck:
         return model_check
 
 def skill_check_model(skill_to_check: str, cv_text: str) -> SkillCheck:
-    text = "Skill: " + skill_to_check + "\n" + "CV:" + "\n" + cv_text
-    prompt = get_prompt("skill_check_prompt.txt", text)
-    response = ollama.chat(model=MODEL, 
-                           messages=[{"role": "user", "content": prompt}],
-                           format=SkillCheck.model_json_schema(),
-                           options={"temperature": 0}
-                           )
-    
-    for attempt in range(2):
-        try:
-            skill_check = SkillCheck.model_validate_json(response.message.content)
-            return skill_check
-        except ValidationError:
-            if attempt == 1:
-                return None
+    return ask(
+        text="Skill: " + skill_to_check + "\n" + "CV:" + "\n" + cv_text, 
+        prompt_file_path="skill_check_prompt.txt", 
+        format=SkillCheck.model_json_schema(), 
+        validator=SkillCheck.model_validate_json
+        )
 
 def skill_check_manual(skill_to_check: str, cv_text: str) -> SkillCheck:
     lines = cv_text.split("\n")
@@ -294,13 +285,11 @@ def main():
     cv_directory = f"{PROJECT_DATA_PATH}/cvs"
 
     cvs = get_cvs(cv_directory)
-    job_ads = extract_all_job_ads(job_ad_directory, job_labels, verbose=True)
+    job_ads = extract_all_job_ads(job_ad_directory, job_labels, verbose=False)
     profiles = extract_all_profiles(cvs)
 
-    print(job_ads)
-
     print_profiles(profiles)
-    #rank_cvs(cvs, job_ads)
+    rank_cvs(cvs, job_ads)
     
 
 main()
