@@ -10,7 +10,7 @@ MODEL = "llama3.2"
 DATA = Path(__file__).parent # the folder this .py file is in
 PROJECT_DATA_FOLDER_NAME = "project_files"
 PROJECT_DATA_PATH = f"{DATA}/{PROJECT_DATA_FOLDER_NAME}"
-EXTRACTION_TEMPERATURE = 0
+EXTRACTION_TEMPERATURE = 0.7
 COVER_LETTER_WRITING_TEMPERATURE = 0
 COVER_LETTER_CHECKING_TEMPERATURE = 0
 
@@ -414,8 +414,9 @@ def main():
     cvs = get_cvs(cv_directory)
     job_ads_text = get_job_ads_text(job_ad_directory)
     job_ad_filenames = get_job_ad_filenames(job_ad_directory)
-    job_ads = extract_all_job_ads(job_ad_directory, job_ad_filenames, job_labels, verbose=False)
-    profiles = extract_all_profiles(cvs)
+    job_ads = extract_all_job_ads(job_ad_directory, job_ad_filenames, job_labels, 
+                                  verbose=True, temperature=EXTRACTION_TEMPERATURE)
+    profiles = extract_all_profiles(cvs, temperature=EXTRACTION_TEMPERATURE)
 
     print_profiles(profiles)
     cover_letters = []
@@ -427,7 +428,9 @@ def main():
         top_job_ad = ranking[0].job
         job_ad_text = find_text_job_ad(top_job_ad, job_ads_text)
         match_results = ranking[0].skills_met
-        cover_letter = write_and_check_cover_letter(job_ad_text, cv, match_results, verbose=False)
+        cover_letter = write_and_check_cover_letter(job_ad_text, cv, match_results, verbose=False, 
+                                                    writing_temperature=COVER_LETTER_WRITING_TEMPERATURE, 
+                                                    checking_temperature=COVER_LETTER_CHECKING_TEMPERATURE)
         cover_letters.append(cover_letter)
 
         print_cover_letters_for_tricky_ads(cv, match_results)
