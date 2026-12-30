@@ -10,7 +10,7 @@ MODEL = "llama3.2"
 DATA = Path(__file__).parent # the folder this .py file is in
 PROJECT_DATA_FOLDER_NAME = "project_files"
 PROJECT_DATA_PATH = f"{DATA}/{PROJECT_DATA_FOLDER_NAME}"
-EXTRACTION_TEMPERATURE = 0.7
+EXTRACTION_TEMPERATURE = 0
 COVER_LETTER_WRITING_TEMPERATURE = 0
 COVER_LETTER_CHECKING_TEMPERATURE = 0
 
@@ -405,6 +405,22 @@ def debugging():
         cover_letter = write_and_check_cover_letter(job_ad_text, cv, match_results)
         print(cover_letter)
 
+def write_cover_letter_sample():
+    job_ad_to_use = f"{PROJECT_DATA_PATH}/job_ads/01_greenleaf_junior_python.txt"
+    cvs = get_cvs(f"{PROJECT_DATA_PATH}/cvs")
+
+    job_ad_text = read_file(job_ad_to_use)
+    job_ad = extract_job(job_ad_text, temperature=EXTRACTION_TEMPERATURE)
+
+    for cv in cvs:
+        match_results = [match(job_ad, cv)]
+        cover_letter = write_and_check_cover_letter(job_ad_text, cv, match_results, verbose=True, 
+                                            writing_temperature=COVER_LETTER_WRITING_TEMPERATURE, 
+                                            checking_temperature=COVER_LETTER_CHECKING_TEMPERATURE)
+        
+        print("Cover letter with temperature", COVER_LETTER_WRITING_TEMPERATURE)
+        print(cover_letter)
+
 
 def main():
     job_labels = read_csv_file(f"{PROJECT_DATA_PATH}/job_labels.csv")
@@ -435,4 +451,4 @@ def main():
 
         print_cover_letters_for_tricky_ads(cv, match_results)
 
-main()
+write_cover_letter_sample()
