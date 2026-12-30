@@ -419,8 +419,8 @@ def main():
 
     print_profiles(profiles)
     cover_letters = []
-    for number, cv in enumerate(cvs, start=1):
-        print(f"CV {number}")
+    for cv in cvs:
+        print("New CV")
         ranking = create_ranking(job_ads, cv)
         print_top_jobs(ranking)
 
@@ -431,9 +431,5 @@ def main():
         cover_letters.append(cover_letter)
 
         print_cover_letters_for_tricky_ads(cv, match_results)
-
-    print("Cover letter status, for top ranking ad:")
-    for letter in cover_letters:
-        print(letter["status"])
 
 main()
