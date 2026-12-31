@@ -69,7 +69,7 @@ def ask(user_prompt: str, system_prompt: str | None = None, temperature: float =
         return response.message.content
 
 def extract_job(text: str, temperature: float = 0) -> JobAd:
-    prompt = get_prompt("job_ad_prompt.txt", text)
+    prompt = get_prompt("prompts/job_ad_prompt.txt", text)
     return ask(
         prompt,
         format=JobAd.model_json_schema(),
@@ -78,7 +78,7 @@ def extract_job(text: str, temperature: float = 0) -> JobAd:
         )
 
 def extract_profile(text: str, temperature: float = 0) -> Profile:
-    prompt = get_prompt("profile_prompt.txt", text)
+    prompt = get_prompt("prompts/profile_prompt.txt", text)
     return ask(
         prompt,
         format=Profile.model_json_schema(), 
@@ -134,7 +134,7 @@ def check_single_skill(skill: str, cv_text: str) -> SkillCheck:
 
 def skill_check_model(skill_to_check: str, cv_text: str, temperature: float = 0) -> SkillCheck:
     text="Skill: " + skill_to_check + "\n" + "CV:" + "\n" + cv_text
-    prompt = get_prompt("skill_check_prompt.txt", text)
+    prompt = get_prompt("prompts/skill_check_prompt.txt", text)
     return ask(
         prompt,
         format=SkillCheck.model_json_schema(), 
@@ -325,12 +325,12 @@ CV:
 
 def write_cover_letter(job_ad: str, cv_text: str, match_results: List[SkillCheck], temperature: float = 0) -> str:
     user_prompt = get_cover_letter_user_prompt(job_ad, cv_text, match_results)
-    system_prompt = get_prompt("cover_letter_system_prompt.txt")
+    system_prompt = get_prompt("prompts/cover_letter_system_prompt.txt")
     return ask(user_prompt, system_prompt, temperature=temperature)
 
 def check_cover_letter_model(cover_letter: str, cv_text: str, temperature: float = 0) -> str | List[str]:
     user_prompt = get_checker_user_prompt(cover_letter, cv_text)
-    system_prompt = get_prompt("checker_system_prompt.txt")
+    system_prompt = get_prompt("prompts/checker_system_prompt.txt")
     return ask(user_prompt, system_prompt, temperature=temperature)
 
 def check_cover_letter_manually(cover_letter: str, cv_text: str, job_ad: str) -> str:
