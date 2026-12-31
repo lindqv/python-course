@@ -344,7 +344,7 @@ def check_cover_letter_manually(cover_letter: str, cv_text: str, job_ad: str) ->
 
     return "OK"
 
-def check_cover_letter(cover_letter: str, cv_text: str, job_ad: str, temperature: float = 0):
+def check_cover_letter(cover_letter: str, cv_text: str, job_ad: str, temperature: float = 0) -> str | List[str]:
     model_result = check_cover_letter_model(cover_letter, cv_text, temperature=temperature)
     manual_result = check_cover_letter_manually(cover_letter, cv_text, job_ad)
 
@@ -392,18 +392,6 @@ def print_cover_letters_for_tricky_ads(cv: str, match_results: List[SkillCheck])
     for job_file_name in tricky_job_ads:
         job_ad_text = read_file(f"{job_ad_directory}/{job_file_name}")
         write_and_check_cover_letter(job_ad_text, cv, match_results)
-
-def debugging():
-    cv_directory = f"{PROJECT_DATA_PATH}/cvs"
-    job_ad_directory = f"{PROJECT_DATA_PATH}/job_ads"
-    cvs = get_cvs(cv_directory)
-    job_file_name = "01_greenleaf_junior_python.txt"
-    job_ad_text = read_file(f"{job_ad_directory}/{job_file_name}")
-    match_results = [SkillCheck(skill="Python", met=True, evidence="Skills: Python")]
-
-    for cv in cvs:
-        cover_letter = write_and_check_cover_letter(job_ad_text, cv, match_results)
-        print(cover_letter)
 
 def write_cover_letter_sample():
     job_ad_to_use = f"{PROJECT_DATA_PATH}/job_ads/01_greenleaf_junior_python.txt"
