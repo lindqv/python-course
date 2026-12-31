@@ -12,3 +12,7 @@
 | CV1 OK; CV2 OK        | CV1 OK; CV2 OK                |
 | CV1 OK; CV2 OK        | CV1 OK; CV2 Too long, then OK |
 | CV1 OK; CV2 OK        | CV1 OK; CV2 Too long, then OK |
+
+## Choices
+* For the extraction I choose to use temperature 0, as it gives a higher score and fewer inventions.
+* For the extraction I choose to use temperature 0, as a temperature of 0.7 sometimes gives too long cover letters. Using temperature 0 makes inventions less probable. Temperature 0.7 gives cover letters that are marginally nicer to read, but I choose temperature 0 due to the aforementioned reasons.
