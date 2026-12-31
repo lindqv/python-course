@@ -86,6 +86,21 @@ def extract_profile(text: str, temperature: float = 0) -> Profile:
         temperature=temperature
         )
 
+def extract_all_profiles(cvs: List[str], temperature: float = 0) -> List[Profile]:
+    profiles = []
+    for cv in cvs:
+        profile = extract_profile(cv, temperature=temperature)
+        if profile:
+            profiles.append(profile)
+        else:
+            print("Error: No profile was extracted")
+    return profiles
+
+def print_profiles(profiles: List[Profile]):
+    print("Profiles:")
+    for profile in profiles:
+        print(profile)
+
 def create_ranking(job_ads: List[JobAd], cv_text: str) -> List[RankedJob]:
     scores = []
     for job in job_ads:
@@ -281,21 +296,6 @@ def extract_all_job_ads(job_ad_directory: str, filenames: List[str], job_labels:
         print("Total inventions", total_inventions)
 
     return job_ads
-
-def extract_all_profiles(cvs: List[str], temperature: float = 0) -> List[Profile]:
-    profiles = []
-    for cv in cvs:
-        profile = extract_profile(cv, temperature=temperature)
-        if profile:
-            profiles.append(profile)
-        else:
-            print("Error: No profile was extracted")
-    return profiles
-
-def print_profiles(profiles: List[Profile]):
-    print("Profiles:")
-    for profile in profiles:
-        print(profile)
 
 def find_text_job_ad(job_ad: JobAd, text_job_ads: List[str]) -> str:
     for text in text_job_ads:
