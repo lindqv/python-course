@@ -18,3 +18,4 @@ This repo contains my coursework for the Python and AI course given by Lexicon.
    - Project
 6. Large language models (LLM) and prompt engineering
    - Labs
+   - Project
