@@ -1,4 +1,4 @@
-# Prompt log
+# Prompt log, extraction
 Documenting the changes made to the prompt for job ad extraction and how it changes the total score.
 
 - Initial prompt:

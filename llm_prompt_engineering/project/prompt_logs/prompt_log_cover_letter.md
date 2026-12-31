@@ -1,4 +1,4 @@
-# Prompt log
+# Prompt log, cover letter
 Documenting the changes made to the cover letter prompt.
 
 ## Version 1
