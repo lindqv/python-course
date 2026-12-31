@@ -268,6 +268,7 @@ def extract_all_job_ads(job_ad_directory: str, filenames: List[str], job_labels:
             total_inventions += inventions
 
             if verbose:
+                print("File name", job_file_name)
                 print("Score", score)
                 print("Maximum possible score", maximum)
                 print("Inventions", inventions)
@@ -358,7 +359,7 @@ def check_cover_letter(cover_letter: str, cv_text: str, job_ad: str, temperature
         return reject_reasons
 
 def write_and_check_cover_letter(job_ad_text: str, cv: str, match_results: List[SkillCheck], 
-                                 writing_temperature: float = 0, checking_temperature: float = 0, verbose=True):
+                                 writing_temperature: float = 0, checking_temperature: float = 0, verbose=True) -> Dict:
     letter_with_result = {}
     cover_letter = write_cover_letter(job_ad_text, cv, match_results, temperature=writing_temperature)
     letter_with_result["letter"] = cover_letter
@@ -430,10 +431,10 @@ def main():
         top_job_ad = ranking[0].job
         job_ad_text = find_text_job_ad(top_job_ad, job_ads_text)
         match_results = ranking[0].skills_met
-        write_and_check_cover_letter(job_ad_text, cv, match_results, verbose=False, 
+        write_and_check_cover_letter(job_ad_text, cv, match_results, verbose=True, 
                                      writing_temperature=COVER_LETTER_WRITING_TEMPERATURE, 
                                      checking_temperature=COVER_LETTER_CHECKING_TEMPERATURE)
 
-        print_cover_letters_for_tricky_ads(cv, match_results)
+        print_cover_letters_for_tricky_ads()
 
 main()
