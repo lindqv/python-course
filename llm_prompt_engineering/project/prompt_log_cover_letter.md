@@ -54,7 +54,6 @@ Never invent experience, education or numbers.
 ```
 
 ## Version 3
-## Version 2
 Specify that the language of the cover letter should be English.
 ```
 Role:

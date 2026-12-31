@@ -193,3 +193,47 @@ Job ad to extract information from:
 {text}
 
 ```
+
+- More detailed format description:
+```
+Extract information from the following job ad.
+###
+Example job ad:
+Python Developer - XYZ Software
+
+As a Python Developer at XYZ Software you will build software as a part of a cross-functional team. 
+You will design, build and maintain readable and testable Python services.
+
+For this role we are looking for someone with at least 4 years of experience as a Python developer.
+
+Must have: Python, Git, SQL.
+Nice to have: Data pipelines, Rust.
+
+This is a remote job.
+
+Response to example:
+title='Python Developer' company='XYZ Software' level='mid' remote='remote' must_have=['Python', 'Git', 'SQL'] nice_to_have=['Data pipelines', 'Rust'] salary=None deadline=None
+### 
+Definitions:
+Must-have: Skills mentioned in the job ad as requirements that must be fulfilled to be eligible for the role.
+Nice-to-have: Optional, bonus skills mentioned in the job ad that are not a must-have. Having these skills makes for a stronger candidate, but they are not required for the role.
+###
+Format:
+Use None if a string value is unspecified. 
+Do not use string values like "unknown", "unspecified", "none specified".
+
+Specify salaries as a number followed by a currency. 
+The salary number and the currency should have exactly the same formatting as in the job ad.
+Example: "3 000 euro" is extracted as "3 000 euro", not as "3,000 EUR".
+
+If a date does not specify a year, do not add a year to it.
+Example: "January 15" is extracted as "January 15", not as "January 15 2025".
+
+For must-have skills, use as few words as possible for each skill.
+
+If the job ad does not specify any must-have or nice-to-have skills, do not add any.
+Every extracted skill must be mentioned in the job ad.
+###
+Job ad to extract information from:
+{text}
+```

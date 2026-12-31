@@ -25,7 +25,11 @@ Use None if a string value is unspecified.
 Do not use string values like "unknown", "unspecified", "none specified".
 
 Specify salaries as a number followed by a currency. 
-Use the same spacing formatting for the number as it has in the job ad.
+The salary number and the currency should have exactly the same formatting as in the job ad.
+Example: "3 000 euro" is extracted as "3 000 euro", not as "3,000 EUR".
+
+If a date does not specify a year, do not add a year to it.
+Example: "January 15" is extracted as "January 15", not as "January 15 2025".
 
 For must-have skills, use as few words as possible for each skill.
 
