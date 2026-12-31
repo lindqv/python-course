@@ -435,6 +435,4 @@ def main():
                                      writing_temperature=COVER_LETTER_WRITING_TEMPERATURE, 
                                      checking_temperature=COVER_LETTER_CHECKING_TEMPERATURE)
 
-        print_cover_letters_for_tricky_ads()
-
 main()
