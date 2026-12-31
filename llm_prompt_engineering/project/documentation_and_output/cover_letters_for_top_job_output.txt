@@ -1,0 +1,29 @@
+Dear Hiring Manager,
+
+I am excited to apply for the Data Analyst position at Lumen Retail, where I can utilize my skills to drive business decisions. As a career changer from store management, I am eager to work with data full-time and contribute to the company's success.
+
+With my experience in managing sales data to plan staff and orders, I am confident in my ability to write SQL queries and build dashboards in Power BI. My project, a sales dashboard in Power BI for my own store, was used by the regional manager, demonstrating my skills in data analysis and presentation. Additionally, my course project involved analyzing 2 years of sales data with SQL and pandas, showcasing my proficiency in data analysis.
+
+I am particularly drawn to this role because of the opportunity to work with data to inform decisions. I am excited to present my findings to store managers and contribute to the company's growth. I am confident that my skills in Excel, SQL, Power BI, and Python make me a strong candidate for this position.
+
+Thank you for considering my application. I look forward to discussing my qualifications further.
+
+Sincerely,
+Jordan Lee
+Check result OK
+
+
+
+Dear Hiring Manager,
+
+I am excited to apply for the Junior Python Developer position at Greenleaf Logistics. With a strong foundation in Python, SQL, and Git, I am confident that I can make a valuable contribution to your team.
+
+Throughout my training programme in IT and AI development, I honed my skills in Python, SQL, and Git, which I believe are essential for this role. My experience in planning and problem-solving in logistics has also given me a unique understanding of the importance of efficient routing and delivery systems. I am eager to apply my skills to help plan routes and track deliveries for 300 shops every day.
+
+I am particularly drawn to this role because of the opportunity to work with a SQL database and review code with the team in Git. My experience with Flask and REST APIs (requests) has also given me a solid foundation in web development, which I believe will be an asset in this position.
+
+Thank you for considering my application. I look forward to discussing my qualifications further.
+
+Sincerely,
+Sam Rivera
+Check result OK
